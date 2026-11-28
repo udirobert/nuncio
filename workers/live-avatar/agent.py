@@ -42,7 +42,7 @@ VOICE_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{4,128}$")
 APP_URL = os.environ.get("APP_URL", "").rstrip("/")
 WORKER_TOKEN = os.environ.get("NUNCIO_LIVE_WORKER_TOKEN", "")
 
-server = AgentServer()
+server = AgentServer(num_idle_processes=1)
 
 
 class JobMetadata:
