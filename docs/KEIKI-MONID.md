@@ -1,125 +1,56 @@
-# Keiki × Monid — nuncio first-touch plan
+# nuncio · Keiki × Monid
 
-A distinct contest entry from Keiki × Maritime. One small wedge, done honestly:
+**Who should I reach out to first?** Find a shortlist, check the evidence, then draft a personalized opener. This replaces the prospect search, profile review and first draft a founder might otherwise use a Sales Navigator seat for. It does not provide InMail, bulk outreach, contact details or automated sending.
 
-> **Text a public LinkedIn profile and your goal. Get one real reason to reach out and a first message you can edit in iMessage.**
+[Watch the sample (35 seconds)](https://nuncio.persidian.com/keiki-monid.mp4) · [Recording in this repo](../public/keiki-monid.mp4) · [Contest branch](https://github.com/udirobert/nuncio/tree/keiki-monid)
 
-## The wedge
+## What works today
 
-Target: the **first-touch slice of a founder's Sales Navigator Core** seat — prospect search, profile research, and the first message; not network management, InMail, bulk search, or sending. We are not chasing feature parity with a $119.99/mo (US Core list price — recheck before recording; [compare-plans](https://business.linkedin.com/sales-solutions/compare-plans)) seat.
-
-- **Keiki** owns the conversation: asks for who to find and the goal, shows ranked prospects and the draft, takes revisions, lives in iMessage.
-- **nuncio** is two signed webhook tools: `nuncio_find_prospects` (search + transparent ranking) and `nuncio_first_touch` (one profile → one draft).
-- **Monid** provides public-only data via two **free** endpoints — `sft /free/linkedin/search` and `sft /free/linkedin/enrich` (30/day/workspace, subject to shared limits — [free-linkedin-api](https://monid.ai/lp/free-linkedin-api), [openapi.json](https://monid.ai/openapi.json)). The adapter re-inspects each catalog entry before every run and fails closed if it is no longer exactly free (flat `PER_CALL` USD 0, POST, exact body schema).
-
-**Receipts are Monid lookup only.** `costUsd` is the reported cost of that one lookup (or `null` when billing is not reported) — never LLM cost, never channel cost, never a total. Drafting uses the app's existing LLM provider chain, so live usage can cost money.
-
-## Demo rules
-
-- Search once, enrich only the chosen person — never auto-enrich the whole shortlist.
-- Ranking reasons are word-overlap evidence only: "Matches title and location", "Profile mentions onboarding" — no scores, no invented fit.
-- Draft under 300 characters, addressed by first name, built from the lookup hook + sender goal, labelled for human review.
-- One follow-up revision edits the existing draft in-thread — **no new lookup**.
-- The video/live-twin upgrade path exists elsewhere in the product and is **not** in this demo.
-- No X scraping, no automatic sends, no paid fallback — if the free lookup fails, the tool says so.
-
-## Status
-
-| Piece | State |
+| Surface | What it demonstrates |
 | --- | --- |
-| `src/lib/monid-linkedin.ts` — fail-closed adapters (enrich + search) | ✅ local, unit-tested offline |
-| `src/lib/keiki.ts` — HMAC signature verification (raw body, seconds/ms timestamps) | ✅ local, unit-tested offline |
-| `src/lib/keiki-tools.ts` + `src/lib/prospect-rank.ts` — shared signed path, evidence ranking | ✅ local |
-| `POST /api/keiki/identity` — signed anonymous identity (`{ userId: null }`) | ✅ local; hosted deploy pending |
-| `POST /api/keiki/research-and-draft`, `POST /api/keiki/search` — tool webhooks | ✅ local; hosted deploy pending |
-| Enrich against live Monid | ✅ confirmed once by maintainer |
-| Search + draft against live Monid | ✅ confirmed Dec 20, 2026 (maintainer, frozen record below) |
-| `keiki/tool.json`, `keiki/search.json`, `keiki/instructions.md` | ✅ ready to register |
-| `keiki/preview.*` + `keiki/sample.ts` — local interactive demo | ✅ sample + `--live` modes |
-| Hosted deploy + callbacks registered with Keiki | ⏳ pending |
-| Signed callback verified end-to-end + iMessage demo recording | ⏳ pending |
-| Judge repo access + submission form | ⏳ pending |
+| Recording and default local preview | Three fictional prospects. Search, inspect the reason, choose one person, edit or copy a draft. No external lookups. |
+| Local preview with `--live` | Real public LinkedIn search and enrichment through Monid. Both preview modes use local rules for writing and edits, not a paid model. |
+| HTTPS callbacks | The routes below are designed to return 503 until configured. Local signatures test the handler, not Keiki delivery. |
+| Keiki iMessage | Access, registration and a real Messages recording are pending. This is not a live iMessage demo. |
 
-Docs sources: Keiki [billing-agent-example](https://onkeiki.com/docs/billing-agent-example) and [developer-api](https://onkeiki.com/docs/developer-api); Monid [openapi.json](https://monid.ai/openapi.json).
+## Live Monid check · December 20, 2026
 
-### Verified live run (Dec 20, 2026 — frozen record, do not re-measure)
+Separately from the recording, a locally signed search for `Head of Growth` in `San Francisco` with limit `3` and priority `developer onboarding` returned **three ranked profiles**. The first reason was “Matches title and location”. We enriched only that profile, verified the source URL and produced a 142-character local draft. No messages were sent.
 
-Signed `nuncio_find_prospects` + `nuncio_first_touch` against real Monid, through the preview's live path:
+| Simple Free Tools (`sft`) | Result | Reported lookup cost |
+| --- | --- | ---: |
+| `/free/linkedin/search` | `COMPLETED`, provider HTTP 200 | $0.00 USD |
+| `/free/linkedin/enrich` | `COMPLETED`, provider HTTP 200 | $0.00 USD |
 
-- Input `{title:'Head of Growth', location:'San Francisco', limit:3, priority:'developer onboarding'}` → 3 ranked prospects, first reason "Matches title and location".
-- First profile enriched via the same URL; preview's rule-based draft: 142 characters.
-- Both provider calls `httpStatus 200`, `COMPLETED`; search USD 0, enrich USD 0.
-- No Keiki, no LLM, no sends — Monid lookups only.
+These are lookup costs, not total operating costs. The [adapter](../src/lib/monid-linkedin.ts) inspects the exact endpoint, schema, free tag and flat zero-USD price before each run, sends `maxCost: 0` and rejects contradictory billing. Missing receipts stay unknown. Free quotas apply; there is no paid fallback or X scraping. The key itself is not a spending cap.
 
-The only Monid key scope this integration needs is **Runs > create**; the adapter sends `maxCost: 0`, so a paid run cannot be created even by accident. Signed-callback delivery over real Keiki webhooks remains unverified until hosted deploy — the preview signs with the same HMAC but is a local simulation, and the sample mode's fetch is a fixture, not a call.
+## Run locally
 
-## Local preview
+From the repository root with Node 22 and pnpm 10.33.2:
 
-A standalone, loopback-only interactive demo that drives the real signed handler — same HMAC, same governance, same adapter — not a mock UI:
-
-```bash
-# Sample data only — three fictional profiles, injected fetch, no calls anywhere
+```sh
+pnpm install --frozen-lockfile
 node --import tsx keiki/preview.ts
-
-# Free Monid only — requires MONID_API_KEY via env file; still no remote LLM
-node --env-file=.env.local --import tsx keiki/preview.ts --live
 ```
 
-Then open `http://127.0.0.1:4173`. The page shows `Local preview · Sample data` or `Local preview · Live Monid` accordingly. In sample mode the server injects a fixture fetch and a rule-based writer; in `--live` mode it uses the real `fetch` for Monid (free endpoints only) and still the local writer — drafting never hits a remote model in the preview.
+Open http://127.0.0.1:4173. Try **Find 3 Heads of Growth in San Francisco** with **developer onboarding** as the priority. Expand **Why this person?**, choose **Draft for Jordan**, then try **Shorter** or **Warmer**. These edits require no lookup. The composer accepts `Find [1–10] [role] [at company] [in location]`. The sample only searches the three included profiles.
 
-The composer is deliberately stricter than the Keiki agent prompt: the page parses `Find [1–10] [role] [at company] [in location]`, while `keiki/instructions.md` lets the real agent extract filters from free text. The page's HMAC is the same algorithm Keiki uses, but the signing secret here is ephemeral per server start — it proves the verification path, not a live Keiki credential. If a recording is ever made against real Keiki callbacks, note that signed requests expire after five minutes — a paused take needs a fresh call.
+For real lookups, stop the sample server, set `MONID_API_KEY` in the ignored `.env.local` and run `node --env-file=.env.local --import tsx keiki/preview.ts --live`. Only Runs → create is needed. Each search and selected profile read uses free quota. Keep this loopback server private. It signs requests with an ephemeral secret; never expose it as the hosted webhook.
 
-## Setup
+[Ranking](../src/lib/prospect-rank.ts) counts unique matching priority words in the public role, company and headline, then matching title/company/location filters. Ties preserve provider order. Priority stays local to the search tool. A match is evidence to review, not a claim about buying intent.
 
-Server-only env vars (placeholders in `.env.example`; never committed):
+## Connect Keiki when access is available
 
-- `MONID_API_KEY` — Monid server key, sent as bearer on `POST https://api.monid.ai/v1/{inspect,run}`.
-- `KEIKI_IDENTITY_SECRET` — HMAC secret (min 16 chars) verifying `X-Keiki-Signature` on both Keiki callbacks. Both routes return 503 when unset or too short.
+1. Configure `MONID_API_KEY` and a strong `KEIKI_IDENTITY_SECRET` (minimum 16 characters) in the server environment only. The hosted draft uses nuncio’s [model-backed writer](../src/lib/pipeline/channel-draft.ts); model and channel charges may apply. Never put keys in tool JSON or the browser.
+2. Set the identity callback to `https://nuncio.persidian.com/api/keiki/identity` using the same shared secret. A valid request returns `{ "userId": null }`; conversations have no account privileges.
+3. Register [nuncio_find_prospects](../keiki/search.json) and [nuncio_first_touch](../keiki/tool.json) via `POST /api/v1/developer/tools` with an agent-bound developer key. Use the [agent instructions](../keiki/instructions.md). The tools post to `/api/keiki/search` and `/api/keiki/research-and-draft` respectively.
+4. Check unsigned and stale requests return 401 **after configuration**. [Verification](../src/lib/keiki.ts) uses `X-Keiki-Timestamp` (seconds for identity, milliseconds for tools) and `X-Keiki-Signature: sha256=<hex>` over `<timestamp>.<raw body>`, with a five-minute window. Tool calls use `{ input, context }`; context does not grant identity.
+5. Record a real thread with an appropriate public profile: ask for prospects, inspect the evidence, select one, request a shorter draft and show the Monid receipt. Confirm edits do not trigger more lookups. Never send the draft automatically.
 
-Registering with Keiki once deployed:
+## Release checklist
 
-1. Set the deployment identity to the signed identity callback, sharing the same secret:
+- First post: attach the sample recording, distinguish it from the live Monid check, link the contest branch and tag `@onkeiki` and `@MonidHQ`.
+- Follow-up: quote the first post only after real Keiki iMessage delivery is verified. Show the actual conversation, not the local preview.
+- [Submission form](https://forms.gle/uPD9ynYhXwpuWFUZ7): the announced December 19 midnight PT deadline has passed. Confirm late eligibility with the organizers. An open form is not confirmation.
 
-   ```json
-   {"identity":{"webhook_url":"https://nuncio.persidian.com/api/keiki/identity","secret":"<same secret as KEIKI_IDENTITY_SECRET>"}}
-   ```
-
-   The callback always resolves to `{ "userId": null }` — the conversation gets no Nuncio account privileges.
-
-2. Register `keiki/search.json` (`nuncio_find_prospects`) and `keiki/tool.json` (`nuncio_first_touch`) as webhook tools via `POST /api/v1/developer/tools` with an agent-bound developer key. `webhookUrl` inside each JSON is the tool callback — a different field from the identity `webhook_url`.
-3. Add `keiki/instructions.md` to the agent's prompt.
-
-Verification once deployed:
-
-1. `curl -X POST .../api/keiki/identity` unsigned → 401; signed with `sha256=` HMAC over `{seconds-timestamp}.{body}` → `{ "userId": null }`.
-2. Search signed with a **millisecond** timestamp over `{ms}.{body}` carrying `{input:{title, location, priority}}` → `{ ok, people:[…ranked], monid:{costUsd} }`.
-3. Draft signed the same way carrying `{input:{url, senderBrief}}` → `{ ok, hook, draft, monid:{costUsd} }`.
-4. Stale timestamp (>5 min), tampered body, or wrong timestamp unit → 401 before any lookup runs.
-
-## Recording beats (iMessage or the local preview)
-
-1. "Find a few Heads of Growth in San Francisco — I want to compare notes on developer onboarding."
-2. Ranked shortlist lands: names, roles, companies, one evidence reason each. "Why Jordan?" → the returned evidence, nothing else.
-3. "Draft for Jordan." → hook + source, the draft verbatim, the receipt (`Monid profile lookup: $0.00`, or "billing was not reported").
-4. "Shorter, warmer." → edited draft in-thread, labelled an edit, no new lookup.
-5. Honesty beat: a non-profile URL gets a plain 400; a failed lookup says what is missing.
-
-## Submission
-
-- [Contest code](https://github.com/udirobert/nuncio/tree/keiki-monid) · [Submission form](https://forms.gle/uPD9ynYhXwpuWFUZ7)
-- Deadline: Dec 19 midnight PT (previously advertised extension) — confirm eligibility before submitting; no claim that the window is still open.
-- X copy (attach the local sample recording; live iMessage pending):
-
-> Who should I reach out to first?
->
-> nuncio finds LinkedIn prospects, explains the shortlist and drafts one DM. No Sales Navigator seat.
->
-> Sample preview. Separate @MonidHQ test: 3 matches + 1 profile read, $0 lookup cost. @onkeiki iMessage pending.
->
-> https://github.com/udirobert/nuncio/tree/keiki-monid
-
-- X copy (only AFTER real iMessage proof exists):
-
-> In iMessage: "find me Heads of Growth in SF." One free @MonidHQ search, a ranked shortlist with reasons, then one first message I can edit — the Sales Navigator first-touch slice without the seat. Nothing is sent. Repo + demo: https://github.com/udirobert/nuncio/tree/keiki-monid @onkeiki
-
-Keep the receipt wording exact in whatever ships: it is the lookup cost only.
+This entry is separate from [Keiki × Maritime](./KEIKI_MARITIME.md). References: [Keiki developer API](https://onkeiki.com/docs/developer-api) · [Monid free LinkedIn tools](https://monid.ai/lp/free-linkedin-api).

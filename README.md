@@ -8,7 +8,13 @@ We start with a personalised video because it is the best hook in the world. The
 
 No templates. No mail merge. A real agent for the conversations that matter most.
 
-**Keiki × Monid contest entry** — search public LinkedIn prospects and draft one first-touch message for review, over Keiki iMessage webhooks and Monid's free API. Keiki webhooks implemented locally; live iMessage pending. Plan, local demo and status: [`docs/KEIKI-MONID.md`](./docs/KEIKI-MONID.md).
+### Keiki × Monid | Who should I reach out to first?
+
+Find public LinkedIn profiles, see why each person matched and draft one message for review. This covers first-touch prospecting, not all of Sales Navigator.
+
+[Watch the 35-second sample](https://nuncio.persidian.com/keiki-monid.mp4) · [Run the preview and inspect the live Monid results](./docs/KEIKI-MONID.md)
+
+The recording uses fictional profiles. A separate live Monid check returned three prospects and one profile read for **$0.00 in lookup costs**. Keiki iMessage access is pending; nothing is sent to prospects.
 
 ---
 
