@@ -8,6 +8,8 @@ We start with a personalised video because it is the best hook in the world. The
 
 No templates. No mail merge. A real agent for the conversations that matter most.
 
+**Keiki × Monid contest entry** — search public LinkedIn prospects and draft one first-touch message for review, over Keiki iMessage webhooks and Monid's free API. Keiki webhooks implemented locally; live iMessage pending. Plan, local demo and status: [`docs/KEIKI-MONID.md`](./docs/KEIKI-MONID.md).
+
 ---
 
 ## How it works
