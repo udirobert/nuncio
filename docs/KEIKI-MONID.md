@@ -51,8 +51,8 @@ For real lookups, stop the sample server, set `MONID_API_KEY` in the ignored `.e
 
 ## Release checklist
 
-- First post: attach the sample recording, distinguish it from the live Monid check, link the contest branch and tag `@onkeiki` and `@MonidHQ`.
+- First post [published December 21, 2026](https://x.com/persidiandotcom/status/2134836531693031929) with the narrated launch film attached natively, tagging `@onkeiki` and `@MonidHQ`. The narrated film is a promotional cut of the same product surfaces; the bit-identical sample recording remains at the production URL above, and the live Monid check is documented separately in this file.
+- [Submission form](https://forms.gle/uPD9ynYhXwpuWFUZ7) submitted December 21, 2026 — confirmation "Your response has been recorded". The form carries the contest-branch link. The announced December 19 midnight PT deadline had passed; the form was still open, but an open form is not confirmation of late eligibility.
 - Follow-up: quote the first post only after real Keiki iMessage delivery is verified. Show the actual conversation, not the local preview.
-- [Submission form](https://forms.gle/uPD9ynYhXwpuWFUZ7): the announced December 19 midnight PT deadline has passed. Confirm late eligibility with the organizers. An open form is not confirmation.
 
 This entry is separate from [Keiki × Maritime](./KEIKI_MARITIME.md). References: [Keiki developer API](https://onkeiki.com/docs/developer-api) · [Monid free LinkedIn tools](https://monid.ai/lp/free-linkedin-api).
