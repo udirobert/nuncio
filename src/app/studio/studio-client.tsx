@@ -21,7 +21,7 @@ import { DeepResearchToggle } from "@/components/deep-research-toggle";
 import { QualityLadder } from "@/components/quality-ladder";
 import type { UserPlan } from "@/components/quality-ladder";
 import { trackReconnectCardCreated, trackReconnectCardSent } from "@/lib/analytics";
-import { GETTING_STARTED_STEPS } from "@/lib/navigation";
+import { APP_ROUTES, GETTING_STARTED_STEPS } from "@/lib/navigation";
 
 export type StudioStage = "input" | "enriching" | "collaborating" | "generating" | "review" | "building" | "ready" | "error";
 export type ArchetypeSelection = "auto" | "mirror" | "origin" | "future_cast" | "inside_joke" | "day_in_the_life";
@@ -1622,6 +1622,17 @@ function StudioClient({ initialAvatars, initialVoices, liveLinkEnabled, avatarTr
 
                     {/* The form below is left-aligned; the headline and badge above are centred. */}
                     <div className="space-y-3 text-left">
+                      {mode !== "reconnect" && (
+                        <p className="rounded-xl border border-cream-dark bg-cream-soft px-4 py-3 text-body-xs text-ink-muted leading-relaxed">
+                          Responding to something you read?{" "}
+                          <Link
+                            href={APP_ROUTES.idea}
+                            className="text-accent font-medium hover:text-accent/80 transition-colors"
+                          >
+                            Open Idea studio →
+                          </Link>
+                        </p>
+                      )}
                       <div>
                         <label className="text-label-sm uppercase tracking-widest font-medium text-ink-muted block mb-1.5">
                           {mode === "reconnect" ? "Their public profile" : "Profile URL"}

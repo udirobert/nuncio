@@ -4,7 +4,7 @@
 
 ## Executive Summary
 
-Nuncio's strategic pivot is from "AI-powered personalized video" to a **conversational SDR**: an AI avatar of the sender that prospects can talk to, negotiate with, and book meetings with. Recorded HeyGen videos remain the fallback artifact inside the live link; the **live avatar session** is the conversion surface. Full thesis and plan: `docs/STRATEGY.md`.
+This evaluation covers the LiveLink pilot: a disclosed AI representative, a path to the human sender and a recorded fallback. It compares infrastructure for that delivery option, not whether a particular outreach needs an avatar. See [Strategy](./STRATEGY.md).
 
 This doc evaluates the two layers required for a LiveLink prototype:
 

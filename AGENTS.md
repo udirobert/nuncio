@@ -1,13 +1,11 @@
 # nuncio — Agent Context
 
 ## Goal
-Build a creative monopoly in **conversational SDR** — honest presence, not disguised volume.
+See [the strategy](./docs/STRATEGY.md) for the current direction, editorial review and proposed contribution pilot. Keep it the single source of truth. The original LiveLink phase numbers and S1–S6 below refer to historical implementation work.
 
-**Thesis:** in the age of infinite AI content, the scarce resource in sales is credible presence. nuncio makes the actual sender honestly present at every first touch — a live AI twin trained on their face, voice, and playbook — where the artifact doesn't advertise the conversation, it *is* the conversation. Recorded video is the fallback artifact inside the live link; the `SenderPlaybook` is the compounding moat; the schlep (latency, guardrails, booking, compliance) is the barrier to entry.
+Idea Studio (`/studio/idea`) is an in-tab drafting tool. The proposed field experiment is separate; do not infer launch, measured results or send permissions from the UI.
 
-**Full thesis, first market, phased plan, falsification criteria, and scoreboard: `docs/STRATEGY.md` — the single source of truth for strategy. Do not restate strategy in other docs.**
-
-Current phase: STRATEGY Phase 1 ✅ (defaults flipped, instrumentation live, predictions derived) → Phase 2 — ten founders hand-served; playbook capture via voice overlay. `SenderPlaybook`, `deliveryMode`, and the LiveLink POC are built; the dual-mode architecture (Band studio + Hermes autonomous) is in place.
+`SenderPlaybook`, `deliveryMode`, playbook capture, Band Studio and Hermes exist today. Don’t describe the proposed pilot as shipped or infer new runtime defaults, permission to send, or permission to use anyone’s likeness from a strategy change.
 
 **OpenClaw 2.0 first-hire hackathon — submitted and verified.** `nuncio` is live on the Agent Index (verified, 1-click deploy, finished listing) and reachable at +1 (650) 315-6335. Agent variant lives in `openclaw-agent/`; public backend is `POST /api/agent/lite`; pinned image `nuncio-openclaw:v5@sha256:f3089bfd...` (self-hosted `ln_p2` on the dedicated OpenClaw host — see `docs/DEPLOY-NOTES.md` for host/build/push/rollback runbook). Working doc: `docs/OPENCLAW-HACKATHON.md`.
 
@@ -91,7 +89,7 @@ Current phase: STRATEGY Phase 1 ✅ (defaults flipped, instrumentation live, pre
 Not maintained — use `git log --oneline`. Milestone order: Band studio pipeline → speech engine / voice overlay → LiveLink POC (Anam, `deliveryMode`) → Backblaze hackathon (B2 / Genblaze / Grove) → Phase 9 Hermes agent layer (verified end-to-end 2026-06-30).
 
 ## Next Steps
-Strategic plan (phases, gates, scoreboard) lives in `docs/STRATEGY.md`. Engineering backlog:
+See `docs/STRATEGY.md` for the proposed pilot and earlier LiveLink phases. Engineering backlog:
 
 - ~~**Playbook capture** (STRATEGY Phase 2)~~ ✅ — `VoiceOverlay` now supports `campaign` and `playbook` modes and extracts/persists `SenderPlaybook` + sender identity fields via `/api/account/brief`
 - ~~**Scoreboard dashboard**~~ ✅ — `ScoreboardCard` on `/dashboard` surfaces live-session aggregates from `GET /api/live/sessions`
@@ -124,7 +122,7 @@ Hermes is an optional autonomous client over nuncio's agent API layer. All gener
 | Hybrid (default per STRATEGY Phase 4) | Hermes + Human | No | Yes (drafts) | Agent generates drafts, human approves in studio |
 
 ## Relevant Files
-- `docs/STRATEGY.md`: **Strategy single source of truth** — thesis, secrets, first market, phased plan, falsification criteria, scoreboard
+- `docs/STRATEGY.md`: **Strategy single source of truth** — positioning, editorial review, pilot design, scoreboard, historical LiveLink plan
 - `docs/ROADMAP.md`: Engineering roadmap — LiveLink gates/implementation, artifact quality, validation; references STRATEGY.md for positioning
 - `src/lib/voice-agent/prompt.ts`: LLM prompt for conversation-to-structed-profile extraction
 - `src/lib/voice-agent/types.ts`: `VoiceExtractedProfile`, `ConversationTurn` types

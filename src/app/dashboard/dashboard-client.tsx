@@ -143,7 +143,8 @@ export default function DashboardClient() {
             <div className="max-w-[640px]">
               <h1 className="font-display text-3xl text-ink">Inbox</h1>
               <p className="text-body-sm text-ink-muted mt-2 leading-relaxed">
-                {PRODUCT_ONELINER} Everything a prospect sends back lands here.
+                {PRODUCT_ONELINER} Replies and requests on the links you share
+                land here.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 min-w-0">

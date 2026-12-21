@@ -16,15 +16,20 @@ nuncio is in production. The core multi-agent pipeline — research → write �
 
 ## Strategic Direction
 
-Positioning, first market, phased plan, falsification criteria, and scoreboard live in **`docs/STRATEGY.md`** (single source of truth — do not restate here). One-paragraph summary:
-
-nuncio's thesis is that the scarce resource in sales is no longer attention but **credible presence**. The product makes the actual sender honestly present at every first touch — a live AI twin (face, voice, `SenderPlaybook`) where the artifact *is* the conversation, not an ad for one. Recorded HeyGen video is the fallback artifact inside the live link. This file tracks the **engineering roadmap** underneath that thesis.
+See [Strategy](./STRATEGY.md) for positioning, evidence and decision criteria. This roadmap distinguishes proposed work from shipped features.
 
 ## Current Focus
 
+### Contribution pilot — proposed, manual first
+
+- [ ] Use existing research and review tools to prepare the [four treatments](./STRATEGY.md#first-experiment) with consenting participants. No new provider or automated distribution is needed for the first comparison.
+- [x] Idea Studio (`/studio/idea`) supports attributed passages, three formats, a recipient preview, editorial review and text or print export in the browser. This does not start the field pilot.
+- [ ] Record delivery, substantive responses, reuse requests, discomfort, sender time and direct cost by treatment. Don’t infer a meaningful reply from session telemetry.
+- [ ] Decide whether to build a repeatable workflow only after comparing recipient value, trust and cost. Defer interactive exploration until there is demand.
+
 ### Recently completed
 - **Playbook capture via voice overlay** — `VoiceOverlay` supports `campaign` and `playbook` modes; extraction prompts capture full `SenderPlaybook` + sender identity; studio persists to `/api/account/brief`.
-- **Live scoreboard dashboard** — `ScoreboardCard` surfaces `GET /api/live/sessions` aggregates (start rate, bookings, median turns/duration, question-topic distribution).
+- **Live scoreboard dashboard** — `ScoreboardCard` surfaces `GET /api/live/sessions` aggregates (start rate, booking clicks, median turns/duration, question-topic distribution).
 - **UI consistency / Lottie loading pass** — replaced CSS/text loaders with `LottieIcon` across dashboard, studio, pricing, login, batch, share pages, and video captions/translate states.
 - **LiveLink cost controls and error transparency**
   - Configurable live twin training credit costs (`NUNCIO_ANAM_AVATAR_TRAINING_CREDIT_COST`, `NUNCIO_ANAM_VOICE_TRAINING_CREDIT_COST`).
@@ -35,7 +40,7 @@ nuncio's thesis is that the scarce resource in sales is no longer attention but 
 
 ### Conversational SDR / LiveLink
 
-Per `docs/STRATEGY.md`, the live link is the **primary artifact** when the pilot gate allows (`isLiveLinkAllowed`), with recorded video as its fallback (STRATEGY Phase 1). Provider posture (updated 2026-10): **Synthesia Interactive Avatars via customer-owned LiveKit is the primary live provider, Anam is the startup fallback, and Masky (`masky-embed`) is the third text-in/rendered-out fallback** (`NUNCIO_LIVE_PRIMARY_PROVIDER` defaults to `synthesia`); **HeyGen remains the default recorded-video layer** and the artifact fallback. Live stays gated by `NUNCIO_LIVELINK_ENABLED=true` and allowlisted workspaces/senders during validation. Production environment is configured for the Synthesia path (LiveKit trio, `SYNTHESIA_AVATAR_ID`, `NUNCIO_LIVE_WORKER_TOKEN`, `NUNCIO_SYNTHESIA_WORKER_ENABLED=true`) and the `nuncio-live-avatar` worker container runs on `nuncio-vultr`; Anam is configured and verified end-to-end locally. Real-browser two-person verification (`docs/E2E-VERIFICATION.md`) remains the immediate gate.
+In the existing implementation, LiveLink is the default when the pilot gate allows (`isLiveLinkAllowed`), with recorded video as its fallback. Provider posture (updated 2026-10): **Synthesia Interactive Avatars via customer-owned LiveKit is the primary live provider, Anam is the startup fallback, and Masky (`masky-embed`) is the third text-in/rendered-out fallback** (`NUNCIO_LIVE_PRIMARY_PROVIDER` defaults to `synthesia`); **HeyGen remains the default recorded-video layer** and the artifact fallback. Live stays gated by `NUNCIO_LIVELINK_ENABLED=true` and allowlisted workspaces/senders during validation. Production environment is configured for the Synthesia path (LiveKit trio, `SYNTHESIA_AVATAR_ID`, `NUNCIO_LIVE_WORKER_TOKEN`, `NUNCIO_SYNTHESIA_WORKER_ENABLED=true`) and the `nuncio-live-avatar` worker container runs on `nuncio-vultr`; Anam is configured and verified end-to-end locally. Real-browser two-person verification (`docs/E2E-VERIFICATION.md`) remains the immediate gate.
 
 The next goal is not broad commercialization; it is to prove that an honest, disclosed AI twin of the sender increases qualified conversations and booked meetings enough to justify live-session cost and operational complexity (see STRATEGY falsification criteria).
 
@@ -94,7 +99,7 @@ After the gate passes, the account-specific video compositions below become supp
 
 ### Strategic Account Videos
 
-Supports the recorded-artifact side of the thesis (fallback inside the live link). Narrow wedge: founders and small B2B teams pursuing high-value accounts, partnerships, investors, and other conversations where one thoughtful first message can change the relationship.
+Recorded video can stand alone or serve as the LiveLink fallback. Audience: founders and small B2B teams pursuing high-value accounts, partnerships, investors, and other conversations where one thoughtful first message can change the relationship.
 
 The product should not feel like another outbound sequence tool — and per STRATEGY's stop-doing list, never like a volume tool. It should feel like the fastest way to produce the account-specific video the sender would make manually if they had enough time.
 
@@ -153,7 +158,7 @@ Single-brand-with-mode consumer wedge: the same nuncio engine powers both founde
 
 ---
 
-Sequencing and gates come from `docs/STRATEGY.md` phases. Engineering items:
+The following phase numbers refer to the [original LiveLink plan](./STRATEGY.md#historical-context-livelink-first), not the contribution pilot.
 
 ### STRATEGY Phase 1 — commit and instrument
 1. ~~**Live-link-first defaults**~~ ✅ — studio + `/api/share` + `/api/pipeline` default to livelink when the pilot allows; explicit `video` always respected; recorded video remains the fallback inside the live link
@@ -165,7 +170,7 @@ Sequencing and gates come from `docs/STRATEGY.md` phases. Engineering items:
 ### STRATEGY Phase 2 — ten founders, hand-served
 6. ~~**Playbook capture**~~ ✅ — `VoiceOverlay` now supports `campaign` and `playbook` modes; extraction prompts capture sender identity + `SenderPlaybook` fields (`offer`, `wants`, `wiggleRoom`, `constraints`, `bookingUrl`, `senderBusiness`, `senderBrand`, `senderPersonality`, `senderAudience`, `senderOffer`, `senderProofPoints`); studio applies and persists them via `/api/account/brief`.
 7. **LiveLink pilot** — one sender/avatar (Synthesia primary, Anam fallback), 5–10 prospects, explicit AI disclosure, short capped sessions, call-request bridge to the real sender when available, HeyGen-only comparison where practical
-8. ~~**Outcome tracking**~~ ✅ — lifecycle events already emitted (`live_session_*`, `booking_clicked`, `video_watch_through`); new `ScoreboardCard` on `/dashboard` surfaces start rate, bookings, median turns/duration, and question-topic distribution from `GET /api/live/sessions`.
+8. ~~**Outcome tracking**~~ ✅ — lifecycle events already emitted (`live_session_*`, `booking_clicked`, `video_watch_through`); new `ScoreboardCard` on `/dashboard` surfaces start rate, booking clicks, median turns/duration, and question-topic distribution from `GET /api/live/sessions`.
 9. **Pre-send review** — research, hook, script, and visual plan reviewable before credits are spent
 
 ### STRATEGY Phase 3 — positioning rewrite (parallel)

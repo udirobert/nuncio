@@ -5,6 +5,7 @@ import { Instrument_Serif } from "next/font/google";
 import { PostHogProvider } from "./providers";
 import { MotionProvider } from "@/components/motion-provider";
 import { OnboardingModal } from "@/components/onboarding-modal";
+import { PRODUCT_ONELINER } from "@/lib/navigation";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -33,23 +34,20 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "nuncio — your intelligent emissary",
-  description:
-    "Drop a name or any social URL. Your AI twin takes the first meeting — live, disclosed, on your playbook.",
+  title: "nuncio — Show someone what their thinking inspired",
+  description: PRODUCT_ONELINER,
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "nuncio — your intelligent emissary",
-    description:
-      "Drop a name or any social URL. Your AI twin takes the first meeting — live, disclosed, on your playbook.",
+    title: "nuncio — Show someone what their thinking inspired",
+    description: PRODUCT_ONELINER,
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "nuncio — your intelligent emissary",
-    description:
-      "Drop a name or any social URL. Your AI twin takes the first meeting — live, disclosed, on your playbook.",
+    title: "nuncio — Show someone what their thinking inspired",
+    description: PRODUCT_ONELINER,
   },
   manifest: "/manifest.json",
 };

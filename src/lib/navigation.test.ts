@@ -62,8 +62,16 @@ describe("information architecture", () => {
 
   it("states what the product is in one sentence", () => {
     expect(PRODUCT_ONELINER).toMatch(/nuncio/i);
-    expect(PRODUCT_ONELINER).toMatch(/representative/i);
+    expect(PRODUCT_ONELINER).toMatch(/first message/i);
     expect(PRODUCT_ONELINER.split(".").filter(Boolean)).toHaveLength(1);
+  });
+
+  it("lists the idea studio as a public secondary surface", () => {
+    const idea = SECONDARY_NAV.find((i) => i.href === APP_ROUTES.idea);
+    expect(idea).toBeDefined();
+    expect(idea?.label).toBe("Idea studio");
+    expect(idea?.memberOnly).toBeFalsy();
+    expect(PUBLIC_NAV.map((i) => i.href)).toContain(APP_ROUTES.idea);
   });
 
   it("shares the getting-started steps with the tour and the teaching ladder", () => {

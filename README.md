@@ -1,16 +1,28 @@
 # nuncio
 
-> The conversational SDR that looks and sounds like you.
+> Show someone what their thinking inspired.
 
-nuncio is an AI sales agent for founders and small B2B teams pursuing high-value accounts, partnerships, investors, and other conversations where one thoughtful first message can change the relationship.
+[Open Idea Studio](https://nuncio.persidian.com/studio/idea) · [Try the fictional example](https://nuncio.persidian.com/studio/idea?example=walk)
 
-We start with a personalised video because it is the best hook in the world. The real product is a live, conversational AI avatar of the sender — trained on their face, voice, and playbook — that can talk to prospects, answer questions, and book meetings.
+1. **Source** — paste a passage, credit its author with a link or title, and add your own observation.
+2. **Format** — compare a personal note, a fictional dispatch from 2030 and a counterpoint. Sign the reply and add a question.
+3. **Review** — check the recipient preview and confirm the five editorial checks. Copy the text or print the piece to PDF before leaving the tab.
 
-No templates. No mail merge. A real agent for the conversations that matter most.
+No account or credits required. The draft stays in browser memory and is lost on reload. Idea Studio does not fetch the source, generate a video, publish a link or send messages. The [field pilot](./docs/STRATEGY.md#first-experiment) is a separate, proposed experiment.
+
+### Keiki × Monid | Who should I reach out to first?
+
+Find public LinkedIn profiles, see why each person matched and draft one message for review. This covers first-touch prospecting, not all of Sales Navigator.
+
+[Watch the 35-second sample](https://nuncio.persidian.com/keiki-monid.mp4) · [Run the preview and inspect the live Monid results](https://github.com/udirobert/nuncio/blob/keiki-monid/docs/KEIKI-MONID.md)
+
+The recording uses fictional profiles. A separate live Monid check returned three prospects and one profile read for **$0.00 in lookup costs**. Keiki iMessage access is pending; nothing is sent to prospects.
 
 ---
 
-## How it works
+## Video Studio and LiveLink
+
+The [video studio](https://nuncio.persidian.com/studio) remains available for profile-based outreach and gated live conversations.
 
 1. **Research** — TinyFish fetches and cleans each social profile in parallel.
 2. **Ground** — Nuncio combines public context with the sender's reason, offer, and constraints.
@@ -117,14 +129,14 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 - **Recruiting** — video outreach to candidates that references their actual work
 - **Founder-to-founder asks** — specific, respectful first messages that open a door
 
-The video is the hook. The long-term goal is a live, conversational AI avatar that continues the conversation on the sender's behalf.
+A video is one option. A specific written response may be the better first message.
 
 ## Virality (Nikita Bier playbook)
 Recipient→sender signup (`?ref=` links) is the loop — run the invite-flow teardown + K-factor worksheet on it, then a 48-hour test on share-CTA copy. Ladder check: core flow proven; find the first unproven rung (spreads → hops → pays) and stop work above it.
 
 ## Programme: Keiki × Maritime
 
-Accepted into the Keiki × Maritime programme (Oct 20 – Dec 1, 2026): build an always-on business agent, reach 1,000 users in six weeks. Transparent user tracking starts at zero: [`docs/KEIKI_MARITIME.md`](./docs/KEIKI_MARITIME.md). The STRATEGY scoreboard ([`docs/STRATEGY.md`](./docs/STRATEGY.md)) tracks conversion and engagement per artifact; the Keiki × Maritime board tracks cumulative users against the programme goal.
+Accepted into the Keiki × Maritime programme (Oct 20 – Dec 1, 2026): build an always-on business agent, reach 1,000 users in six weeks. Transparent user tracking starts at zero: [`docs/KEIKI_MARITIME.md`](./docs/KEIKI_MARITIME.md). The programme’s cumulative user goal is separate from the [outreach pilot](./docs/STRATEGY.md#first-experiment).
 
 ---
 

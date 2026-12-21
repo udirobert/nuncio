@@ -1,7 +1,7 @@
 {
   "name": "nuncio",
   "short_name": "nuncio",
-  "description": "Drop a name or any social URL. Get a personalised video in 60 seconds.",
+  "description": "Nuncio helps you turn something you read into a thoughtful first message.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FAF9F6",

@@ -20,6 +20,7 @@ export const APP_ROUTES = {
   inbox: "/dashboard",
   representative: "/setup",
   create: "/studio",
+  idea: "/studio/idea",
   batch: "/batch",
   examples: "/examples",
   pricing: "/pricing",
@@ -27,11 +28,11 @@ export const APP_ROUTES = {
 
 /** What this app is, in one sentence. Shown in the app shell, not just marketing. */
 export const PRODUCT_ONELINER =
-  "Nuncio runs an AI representative that talks to your prospects using the playbook you set.";
+  "Nuncio helps you turn something you read into a thoughtful first message.";
 
-/** What the representative actually does once a prospect arrives. */
+/** What the two ways of replying actually look like. */
 export const PRODUCT_EXPLAINER =
-  "You approve every first touch. Your representative answers live questions on your playbook, and hands you the conversation when it matters.";
+  "Bring a passage and your own take. Write back directly, or use a disclosed AI representative for live questions.";
 
 export interface NavItem {
   /** Short label for the nav. */
@@ -74,6 +75,12 @@ const ALL_NAV: NavItem[] = [
     memberOnly: true,
   },
   // Secondary surfaces — reachable, but never competing with the three spaces.
+  {
+    label: "Idea studio",
+    href: APP_ROUTES.idea,
+    description: "Make a reply from something you read",
+    group: "secondary",
+  },
   {
     label: "Batch outreach",
     href: APP_ROUTES.batch,

@@ -75,8 +75,8 @@ export default function SetupClient() {
           >
             <h1 className="font-display text-3xl text-ink">Your representative</h1>
             <p className="text-body-sm text-ink-muted mt-2 leading-relaxed">
-              {PRODUCT_ONELINER} Everything on this page is what it reads from
-              when a prospect asks a question.
+              {PRODUCT_ONELINER} Everything on this page is what your
+              representative reads from when a prospect asks a question.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <Link

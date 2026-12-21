@@ -49,7 +49,7 @@ Update this table every Friday. The "Users at end" for a week becomes "Users at 
 
 ## Mapping to existing docs
 
-- `docs/STRATEGY.md` — the Scoreboard section already tracks meetings booked per artifact, call-request metrics, conversation-start rate, question-topic distribution, and Sean Ellis %. This Keiki × Maritime board is the **user-growth** overlay; STRATEGY.md remains the **strategy** source of truth. Both roll up into the same weekly user count.
+- [Strategy](./STRATEGY.md#existing-measurement-and-handoff) — LiveLink metrics and handoff definitions. This historical programme board tracks user growth separately from the contribution pilot.
 - `docs/VIRAL-LOOP.md` — invite-flow teardown + K-factor worksheet for the recipient→sender signup loop (`?ref=share-{id}`, `?ref=live-{id}`).
 - `docs/ROADMAP.md` — engineering roadmap; LiveLink gates and artifact quality.
 - `AGENTS.md` — full project context including credit enforcement (`NUNCIO_CREDITS_ENFORCED=true`), 15 trial credits per visitor, and Stripe credit packs. Credits are the monetization meter; user growth is separate.

@@ -280,3 +280,47 @@ button, a, [role="button"] {
   .text-body-xs { font-size: 12px; }
   .text-body-sm { font-size: 14px; }
 }
+
+/*
+ * Print only the reviewed idea paper. Scoped to body:has([data-idea-review='ready'])
+ * so printing anywhere else is unaffected and unreviewed drafts print as the
+ * normal page.
+ */
+@media print {
+  body:has([data-idea-review='ready'])
+    :is(header:not(.idea-paper header), footer, aside, nav,
+        main > [aria-live],
+        [data-idea-review] h1, [data-idea-review] h1 + p,
+        nextjs-portal) {
+    display: none !important;
+  }
+  body:has([data-idea-review='ready']),
+  main:has([data-idea-review='ready']),
+  [data-idea-review='ready'] {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  [data-idea-review='ready'] .idea-paper {
+    margin: auto;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/*
+ * The landing's collapsed examples contain scroll-reveal children whose
+ * initial opacity:0 is only cleared by the load-time reveal pass — after a
+ * client-side navigation back home that pass doesn't re-run, so opening the
+ * details would show invisible content. Scope the reset to this disclosure.
+ */
+.idea-examples[open] :is([data-reveal], [data-reveal-item]) {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+}

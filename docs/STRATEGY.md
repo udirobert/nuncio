@@ -1,9 +1,112 @@
-# Strategy — The Wedge and the Secret
+# Show someone what their thinking inspired.
 
-> Single source of truth for nuncio's positioning thesis, first market, plan, and kill criteria.
-> Other docs (ROADMAP, ARCHITECTURE, LIVELINK_VENDOR_EVAL, DESIGN) reference this file; they do not restate the strategy.
+> **Current strategy · December 2026.** This is the source of truth for positioning and validation. Idea Studio at /studio/idea is the browser-only drafting tool. The field pilot below is proposed; there are no pilot results yet. See the [engineering roadmap](./ROADMAP.md) for implementation status.
+
+**As AI makes content cheap, the scarce resource is credible evidence that someone paid attention.** A founder should be able to point to something a person published and say, “Your argument made me try this. Here’s what I found.” The recipient gets something useful even if they never buy, book a call or reply.
+
+## What changed
+
+Early feedback: a stranger’s synthetic face addressing someone by name can feel odd, even when disclosed. A more lifelike face won’t answer “Who is talking to me, and why?” Our earlier bet was that a live twin could make the sender present. The new question comes first: **what has the sender contributed that makes a conversation worthwhile?**
+
+Start with founders who already write individual notes or record Looms for a handful of potential customers or partners. Look for a recipient who has published a specific argument the founder can usefully extend. A job title alone is not an idea. If there’s no such argument, don’t manufacture one.
+
+## Three ways to respond
+
+| Experience | When to use it | Who is speaking? |
+| --- | --- | --- |
+| **Interpret their idea** · proposed first pilot | A post, essay, paper or talk suggests a useful example, counterargument or experiment. | The sender owns the interpretation. A disclosed fictional presenter or actor can stage it; a sketch or text may work better. |
+| **Represent me** · existing capabilities, narrower recommendation | The recipient wants to hear the sender’s position or ask about their work. | The human sender, or their explicitly authorized, disclosed AI twin working from their approved playbook. A stock face is not the sender. |
+| **Explore together** · longer term | The recipient chooses to change an assumption, test an alternative or ask the sender a question. | A clearly identified facilitator helps explore the work. Offer a direct human reply; never require an AI conversation to get one. |
+
+A **representative** needs authority to speak for someone. A **performer** needs a clear role in the story. A fictional newsreader can report from an imagined future; they shouldn’t tell a stranger how much they personally loved a post. If removing the avatar changes nothing, leave it out.
+
+Today Studio and LiveLink support recorded video and gated live conversations. Existing `self` and `persona` disclosures describe likeness, not editorial authority. This direction does not change those options, runtime defaults or permissions. The `SenderPlaybook` can ground the sender’s position; it cannot establish what the recipient believes.
+
+## From source to contribution
+
+1. **Read the source.** Keep the author, link and relevant passage or timestamp. Name and credit the intended recipient when they’re the author; if they shared someone else’s work, credit the actual author. Don’t attribute a view from a profile or headline.
+2. **Ask the sender:** “What surprised you, what would you challenge, or what did you try?” Record their answer separately from the author’s claim. Automate production, preserve judgment.
+3. **Choose the smallest useful form.** Try a future news bulletin, miniature documentary, debate, dramatized customer experience, respectful counterargument or working prototype. Compare it with a short written reply. Cast a performer only if the role adds meaning.
+4. **Review before rendering or sending.** Show the source, interpretation, fictional elements, AI roles and intended audience side by side. The sender checks accuracy, signs off on the work and writes the accompanying note. Approval to render is not approval to send.
+5. **Share privately first.** Let the recipient correct, decline or reply directly. Ask before republishing the interpretation or using their identity in promotion. Never imply endorsement or synthesize someone’s likeness or voice without explicit permission. Offer a conversation, not a compulsory booking step.
+
+### Example: The Last Sales Navigator Subscription
+
+*Illustrative treatment, not a live demo or sponsor endorsement.* Start with Keiki × Monid’s public challenge to replace a subscription. A fictional presenter reports from 2030 on a startup cancelling its last prospecting seat. Cut back to today and test one part of the premise: can a founder find a relevant person and draft an introduction without that seat?
+
+Keep three kinds of evidence distinct: the future bulletin is fiction; the interface uses sample profiles; a separate live Monid check returned three matches and one selected profile read for $0.00 in lookup costs. That says nothing about total operating cost, live iMessage delivery or replacing all of Sales Navigator.
+
+A note from the builder: “Your challenge made me try replacing the first ten minutes of prospecting. I could find someone and draft an opener. I still wanted a human to decide whether to send it. Where would you draw that line?”
+
+## Editorial review
+
+| Test | Question before spending time, credits or the recipient’s attention |
+| --- | --- |
+| Fidelity | Can the author recognize their actual argument? Are quotations, interpretation and fiction distinguishable? |
+| Originality | What did we add that a summary or compliment wouldn’t? |
+| Independence | Would this still be useful without the pitch, logo or meeting request? |
+| Authorship | Can the sender point to a judgment, observation or experiment of their own? |
+| Dignity | Would we show the recipient how we made it, what we used and why? |
+
+If a test fails, revise or choose a thoughtful text reply. If the source, attribution or permission is unresolved, stop. Generic praise with a name inserted isn’t a contribution.
+
+## Why this might work
+
+These are hypotheses for founder outreach, not evidence that video improves conversion.
+
+- **Recognition and autonomy.** Applying an idea shows why the contact is relevant. Reciting unrelated personal details can [trigger resistance](https://news.illinois.edu/personal-information-in-e-mail-marketing-can-backfire-study-indicates/). A specific follow-up question leaves room to disagree.
+- **Effort and accountability.** Polished video is increasingly cheap to imitate. A sender’s concrete test, trade-off or dissent may be a better signal of attention. [Research on perceived effort](https://doi.org/10.1177/02654075231189899) concerns close relationships, not cold sales.
+- **Ownership and curiosity.** A surprising extension invites the author to ask “What if?” Misattribution risks [the opposite reaction](https://link.springer.com/article/10.1007/s41463-023-00165-5). Give credit visibly and invite correction.
+- **Reciprocity without debt.** Give something useful, not an obligation to respond. A [gift is no guarantee of a return](https://www.nber.org/digest/jan17/does-gift-exchange-increase-charitable-giving). An author choosing to reuse the work could introduce the next sender; sharing is their decision, not our entitlement.
+
+## First experiment
+
+Start privately with consenting founders and authors. Make one written response and one visual interpretation of the same argument by hand. Ask the author what they thought the sender wanted, what felt accurate or uncomfortable, and whether they would keep or use the work. Revise before testing outbound. A positive interview is not a conversion.
+
+For the field pilot, assign comparable recipients at random within sender and audience groups. Send one version per person. Hold the source quality, sender insight, channel and low-pressure question constant. Keep the same script and duration within the visual pair, changing only the performer.
+
+| Arm | Treatment | What we learn |
+| --- | --- | --- |
+| A | Thoughtful, human-reviewed text | Baseline to beat |
+| B | The same response delivered by the sender’s disclosed, authorized twin | Does sender representation help versus text? |
+| C | A visual interpretation without a presenter | Does the creative treatment earn its extra cost versus text? |
+| D | The same visual interpretation with a disclosed fictional performer | Does the avatar itself help versus C? |
+
+### Scoreboard
+
+**Primary outcome: substantive reply rate.** Per arm, count unique delivered recipients who engage with the idea within a common, predeclared follow-up window, divided by all unique delivered recipients in that arm. A concrete question, application, extension or reasoned disagreement counts once. Courtesy thanks, clicks, automated replies and meeting-link taps don’t. Review replies using the same criteria without the treatment label where possible. Track corrections caused by our errors separately, not as wins.
+
+- **Value:** voluntary reuse requests, sharing with permission, continued exchanges, qualified opportunities and confirmed meetings. Track recipient-to-sender adoption separately from the author’s willingness to share.
+- **Harm:** discomfort, misattribution, complaints and opt-outs. Pause on an identity or consent failure; higher engagement cannot excuse it.
+- **Economics:** compare sender time plus production and delivery costs per substantive conversation, not cost per send. Report time and cash separately; with zero conversations, report spend and no return rather than a zero cost. Ask founders what they would pay to repeat it.
+
+Before sending, agree on the observation window, sample size, minimum worthwhile improvement, cost ceiling and harm limits. Don’t scale on an inconclusive pilot. If C and D don’t justify their cost over A, prefer text. If D adds no value over C, drop the performer. Keep B optional when recipients prefer the real sender. Only test interactive exploration once recipients actually ask to go further.
+
+## Existing measurement and handoff
+
+The pilot needs human review. Existing session events and reply classifications cannot establish whether someone felt understood. `booking_clicked` is a proxy, not a confirmed booking. Keep live availability explicit and expiring: requesting the sender, owner acceptance and both people being in the room are distinct. Never promise a human connection from a calendar gap.
+
+- **Call-request metrics** (the twin→human bridge): call-request acceptance = accepted requests / created requests; connection success = requests with both authenticated owner and recipient observed in room / accepted requests; owner response latency = acceptedAt - createdAt; human connection latency = first joint room presence - createdAt. Booking clicks are a proxy, not confirmed meetings. These definitions are fixed; no new thresholds until the pilot produces data.
+- Conversation-start rate (`live_session_connected` ÷ live-link page loads) and median turns (`LiveSessionRecord.metrics.userTurns`) on live links.
+- Question-topic distribution (`metrics.questionTopics`) → playbook coverage gaps.
+- Video control arm: `video_watch_through` rate for the historical P-b comparison.
+- Recipient→sender conversion coefficient (`viral_cta_clicked` → `viral_landing` → signup).
+- Sean Ellis %.
+
+## Keiki × Maritime — user growth overlay
+
+The [Keiki × Maritime board](./KEIKI_MARITIME.md) tracked the separate programme goal of 1,000 cumulative users in six weeks starting October 20, 2026. It is not the contribution pilot’s success measure.
+
+> **Shipped:** a `ScoreboardCard` on `/dashboard` surfaces live-session aggregates from `GET /api/live/sessions` — total sessions, "Spoke to AI" rate, "Ended", "Booking clicks", median user turns, median duration, and a question-topic distribution bar chart — labeled as recent ended/expired/failed sessions, not page-load conversion.
 
 ---
+
+## Historical context: LiveLink first
+
+The original S1–S6 bets, P-a–P-c thresholds, phases and OpenClaw rationale below explain earlier engineering choices. They are not the current pilot, results or permission to run disguised outreach. Disclosure applies in every AI treatment.
+
+<details>
+<summary>Original LiveLink strategy and experiment plan</summary>
 
 ## The thesis (one sentence)
 
@@ -92,21 +195,6 @@ Concentric expansion (gated on Phase 2 results): founders → high-ticket servic
 3. Sean Ellis < 40% after 10 hand-served founders → wedge isn't sharp; fall back to research-grade-first-touch thesis.
 4. HeyGen/ElevenLabs ship the full conversation+booking stack → accelerate playbook data accumulation + recipient→sender loop; that's the ground they can't take.
 
-## Scoreboard
-- **North star:** meetings booked per artifact sent (`booking_clicked` ÷ artifacts sent).
-- **Call-request metrics** (the twin→human bridge): call-request acceptance = accepted requests / created requests; connection success = requests with both authenticated owner and recipient observed in room / accepted requests; owner response latency = acceptedAt - createdAt; human connection latency = first joint room presence - createdAt. Booking clicks are a proxy, not confirmed meetings. These definitions are fixed; no new thresholds until the pilot produces data.
-- Conversation-start rate (`live_session_connected` ÷ live-link page loads) and median turns (`LiveSessionRecord.metrics.userTurns`) on live links.
-- Question-topic distribution (`metrics.questionTopics`) → playbook coverage gaps.
-- Video control arm: `video_watch_through` rate for P-b comparison.
-- Recipient→sender conversion coefficient (`viral_cta_clicked` → `viral_landing` → signup).
-- Sean Ellis %.
-
-## Keiki × Maritime — user growth overlay
-
-The STRATEGY scoreboard above tracks conversion and engagement per artifact. The Keiki × Maritime board tracks **cumulative users** against the programme goal: [`KEIKI_MARITIME.md`](./KEIKI_MARITIME.md) — 1,000 users in six weeks (programme started Oct 20, 2026). Both boards roll up into the same weekly user count.
-
-> **Shipped:** a `ScoreboardCard` on `/dashboard` surfaces live-session aggregates from `GET /api/live/sessions` — total sessions, "Spoke to AI" rate, "Ended", "Booking clicks", median user turns, median duration, and a question-topic distribution bar chart — labeled as recent ended/expired/failed sessions, not page-load conversion.
-
 ## The first move
 Pick the thesis sentence, get **one** founder's twin live this week, and watch a real prospect talk to it. Everything else — including which secret is actually true — gets answered by that conversation.
 
@@ -149,3 +237,5 @@ against the thesis — the contest is the experiment.
 **Moat logic unchanged.** The playbook interview is PG's unscalable thing
 productized; guardrails + escalation + disclosure UX are the schlep others
 route around. Rendering providers stay commodities (S5).
+
+</details>

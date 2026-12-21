@@ -32,6 +32,8 @@ interface Panel {
   body: string;
   href?: string;
   linkLabel?: string;
+  /** Marks the optional live-link path — the idea studio needs none of it. */
+  optional?: boolean;
 }
 
 /**
@@ -51,6 +53,7 @@ const PANELS: Panel[] = [
       "Tell nuncio who it speaks for and what it may promise: your offer, your wiggle room, and the lines it must never cross. It reads from this every time it replies.",
     href: APP_ROUTES.representative,
     linkLabel: "Set up your representative",
+    optional: true,
   },
   {
     title: "2. Create a first touch",
@@ -58,11 +61,13 @@ const PANELS: Panel[] = [
       "Paste a prospect's profile. nuncio researches them, drafts the opening, and you approve it. You get a link — that link is the front door.",
     href: APP_ROUTES.create,
     linkLabel: "Create a first touch",
+    optional: true,
   },
   {
     title: "3. They choose how to continue",
     body:
       "On your link, the prospect can talk to your AI representative, ask for you live, or pick a time. Human calls only happen when you accept them.",
+    optional: true,
   },
 ];
 
@@ -174,6 +179,11 @@ export function OnboardingModal() {
                   exit={{ opacity: 0, x: -12 }}
                   transition={{ duration: 0.2 }}
                 >
+                  {PANELS[step].optional && (
+                    <p className="text-label-sm uppercase tracking-widest text-ink-faint font-medium mb-1">
+                      Optional · live link
+                    </p>
+                  )}
                   <h2 className="font-display text-xl text-ink">
                     {PANELS[step].title}
                   </h2>
@@ -186,7 +196,17 @@ export function OnboardingModal() {
                       <p className="text-body-xs text-ink-faint mt-3 leading-relaxed">
                         {PRODUCT_EXPLAINER}
                       </p>
-                      <ol className="mt-4 space-y-2">
+                      <Link
+                        href={APP_ROUTES.idea}
+                        onClick={dismiss}
+                        className="inline-block mt-3 text-label-base uppercase tracking-widest font-medium text-accent hover:text-accent/80 transition-colors"
+                      >
+                        Open the idea studio →
+                      </Link>
+                      <p className="text-label-sm uppercase tracking-widest text-ink-faint font-medium mt-5">
+                        Optional — take live questions
+                      </p>
+                      <ol className="mt-2 space-y-2">
                         {GETTING_STARTED_STEPS.map((s, i) => (
                           <li key={s.label} className="flex items-start gap-2.5">
                             <span

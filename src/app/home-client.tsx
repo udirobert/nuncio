@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Header } from "@/components/header";
@@ -8,14 +8,14 @@ import { AmbientCanvas } from "@/components/landing/ambient-canvas";
 import { CardWall } from "@/components/landing/card-wall";
 import { LottieIcon } from "@/components/lottie-icon";
 import { HowItWorks } from "@/components/landing/how-it-works";
+import { IdeaHero } from "@/components/landing/idea-hero";
 import { ShowcaseStrip } from "@/components/landing/showcase-strip";
 import { VideoProof } from "@/components/landing/video-proof";
-import { RepresentativeExample } from "@/components/representative-example";
-import { RelationshipJourney } from "@/components/landing/relationship-journey";
 import { RepresentativeScene, SCENE_DISCLOSURE } from "@/components/landing/representative-scene";
 import { DESKTOP_QUERY, useMediaQuery } from "@/lib/use-media-query";
-import { FaceRow, PromiseCards } from "@/components/landing/promise-cards";
 import { SHOWCASE_RECIPIENTS, splitShowcase } from "@/lib/showcase";
+import { WALK_EXAMPLE } from "@/lib/idea";
+import { APP_ROUTES } from "@/lib/navigation";
 import { trackViralLanding } from "@/lib/analytics";
 import { rememberViralRef } from "@/lib/viral-ref-client";
 
@@ -26,7 +26,6 @@ const RECONNECT_FLOW: { id: string; label: string; desc: string }[] = [
 ];
 
 export default function HomeClient() {
-  const reducedMotion = useReducedMotion();
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const [activeStep, setActiveStep] = useState(0);
   const { left, right } = splitShowcase(SHOWCASE_RECIPIENTS);
@@ -198,198 +197,112 @@ export default function HomeClient() {
               </div>
             </section>
           ) : (
-            <section className="px-6 pt-28 lg:pt-32 pb-12 scroll-mt-20">
-              <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                <div className="lg:col-span-5">
-                  <motion.p
-                    initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={reducedMotion ? { duration: 0 } : { delay: 0.05, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-label-sm uppercase tracking-widest text-ink-faint font-medium mb-4"
-                  >
-                    Founder-led conversations · disclosed AI
-                  </motion.p>
-                  <motion.h1
-                    initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={reducedMotion ? { duration: 0 } : { delay: 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-display text-4xl md:text-6xl lg:text-7xl tracking-[-0.02em] leading-[0.9] mb-5"
-                  >
-                    Start the conversation.
-                    <br />
-                    <span className="text-ink-light">Join when it matters.</span>
-                  </motion.h1>
-                  <motion.p
-                    initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={reducedMotion ? { duration: 0 } : { delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-ink-muted text-body-sm leading-relaxed max-w-[420px] mb-6"
-                  >
-                    Your SDR opens the relationship. Your disclosed AI representative answers from your playbook.
-                    Prospects can request you—and you decide when to join.
-                  </motion.p>
-                  {/* On a phone the face has to be in the first screen, so the
-                      scene condenses and sits between the explanation and the
-                      call to action. On desktop it keeps the right-hand column.
-                      Only one copy is ever mounted — two would mean two
-                      requests for the same video. */}
-                  {!isDesktop && (
-                    <motion.div
-                      initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={reducedMotion ? { duration: 0 } : { delay: 0.18, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                      className="mb-6"
-                    >
-                      <RepresentativeScene compact />
-                      <p className="text-label-base text-ink-faint leading-snug mt-2.5">
-                        {SCENE_DISCLOSURE}
+            <>
+              <IdeaHero />
+
+              {/* Three short moves, told in the example's own words. */}
+              <section className="px-6 pb-14">
+                <div className="max-w-[1160px] mx-auto border-t border-cream-dark/60 pt-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  {[
+                    { n: "1", label: "Source", excerpt: `“${WALK_EXAMPLE.passage}” — ${WALK_EXAMPLE.author}` },
+                    { n: "2", label: "Your take", excerpt: `“${WALK_EXAMPLE.take}”` },
+                    { n: "3", label: "The question", excerpt: `“${WALK_EXAMPLE.question}”` },
+                  ].map((s) => (
+                    <div key={s.n} className="min-w-0">
+                      <p className="text-label-sm uppercase tracking-widest text-ink-muted font-medium mb-2">
+                        <span className="font-display text-lg text-accent normal-case tracking-normal mr-1.5">{s.n}</span>
+                        {s.label}
                       </p>
-                    </motion.div>
-                  )}
-                  <motion.div
-                    initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={reducedMotion ? { duration: 0 } : { delay: 0.3 }}
-                    className="space-y-3"
-                  >
-                    <div className="flex flex-wrap gap-3">
-                      <Link
-                        href="/setup"
-                        className="btn-press rounded-xl bg-ink text-cream px-6 py-3.5 text-body-sm font-medium shadow-xl shadow-ink/15 hover:shadow-2xl hover:-translate-y-0.5 transition-[box-shadow,transform] duration-300 min-h-[44px] inline-flex items-center gap-2"
-                      >
-                        Set up your representative
-                        <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5">
-                          <path d="M3 8h10M9 4l4 4-4 4" />
-                        </svg>
-                      </Link>
-                      <a
-                        href="#prospect-experience"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          document.getElementById("prospect-experience")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-                        }}
-                        className="btn-press rounded-xl border border-ink/15 text-ink px-6 py-3.5 text-body-sm font-medium hover:bg-white transition-colors min-h-[44px] inline-flex items-center"
-                      >
-                        See the prospect experience
-                      </a>
+                      <p className="text-body-xs text-ink-muted leading-relaxed italic break-words">
+                        {s.excerpt}
+                      </p>
                     </div>
-                    <p className="text-label-base text-ink-faint">
-                      Approve the opening. Set the boundaries for live answers.
-                    </p>
-                    <FaceRow />
-                    <Link
-                      href="/studio"
-                      className="inline-flex items-center min-h-[44px] text-label-base uppercase tracking-widest font-medium text-accent hover:text-accent/80 transition-colors"
-                    >
-                      New first touch →
-                    </Link>
-                  </motion.div>
+                  ))}
                 </div>
-                {isDesktop && (
-                  <motion.div
-                    initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={reducedMotion ? { duration: 0 } : { delay: 0.25, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="lg:col-span-7"
-                  >
-                    <RepresentativeScene />
-                  </motion.div>
-                )}
-              </div>
-            </section>
+              </section>
+            </>
           )}
 
-          {/* The contrast, then the promises proved by real artefacts. */}
-          <section className="px-6 py-12" data-reveal="fade-up">
-            <div className="max-w-[1200px] mx-auto">
-              <h2 className="font-display text-4xl md:text-5xl tracking-[-0.02em] leading-[0.95] max-w-[760px] mb-3">
-                A link nobody opens.
-                <br />
-                <span className="text-ink-light">A conversation that books itself.</span>
-              </h2>
-              <p className="text-body-sm text-ink-muted max-w-[520px] mb-8 leading-relaxed">
-                The representative is the relationship. It knows what you would say, holds
-                the line you set, and brings you in the moment it should.
-              </p>
-              <PromiseCards />
-            </div>
-          </section>
+          {/* The optional live-link path — deliberately separate from writing back.
+              Hidden in reconnect mode, which has its own flow. */}
+          {mode !== "reconnect" && (
+            <>
+              <section id="prospect-experience" className="px-6 py-14 lg:py-20 border-t border-cream-dark/60 scroll-mt-20">
+                <div className="max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-[46fr_54fr] gap-10 lg:gap-14 items-center">
+                  <div>
+                    <p className="text-label-sm uppercase tracking-widest text-ink-muted font-medium mb-4">
+                      Optional
+                    </p>
+                    <h2 className="font-display text-3xl md:text-4xl lg:text-5xl tracking-[-0.02em] leading-[1] mb-5">
+                      Want to take live questions?
+                    </h2>
+                    <p className="text-body-sm text-ink-muted leading-relaxed max-w-[440px] mb-4">
+                      A disclosed AI representative can answer from your playbook on a
+                      link you share — and hand the conversation to you when it
+                      matters. It opens the door; it isn&apos;t the relationship.
+                    </p>
+                    <p className="text-label-base text-ink-muted leading-snug max-w-[440px] mb-6">
+                      {SCENE_DISCLOSURE}
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      <Link
+                        href={APP_ROUTES.representative}
+                        className="btn-press rounded-xl border border-ink/15 text-ink px-6 py-3.5 text-body-sm font-medium hover:bg-white transition-colors min-h-[44px] inline-flex items-center"
+                      >
+                        Set up your representative
+                      </Link>
+                      <Link
+                        href={APP_ROUTES.create}
+                        className="inline-flex items-center min-h-[44px] text-label-base uppercase tracking-widest font-medium text-accent hover:text-accent/80 transition-colors"
+                      >
+                        Open video studio →
+                      </Link>
+                    </div>
+                  </div>
+                  {/* One mount only — two would double the video requests. */}
+                  <div>{isDesktop ? <RepresentativeScene /> : <RepresentativeScene compact />}</div>
+                </div>
+              </section>
 
-          {/* The flow, explained — it was the hero's right column, but a
-              wireframe is not a hero. The product moment goes first; the
-              diagram of the flow follows it. */}
-          <section id="how-it-flows" className="px-6 py-10" data-reveal="fade-up">
-            <div className="max-w-[1200px] mx-auto">
-              <div className="mb-4 max-w-[620px]">
-                <h2 className="font-display text-2xl md:text-3xl tracking-tight mb-2">
-                  What happens after you send it
-                </h2>
-                <p className="text-body-sm text-ink-muted leading-relaxed">
-                  The recipient chooses. Your representative answers, and you step in when it
-                  matters — or never, if it doesn&rsquo;t.
-                </p>
-              </div>
-              <RelationshipJourney />
-            </div>
-          </section>
-
-          <section className="px-6 py-8 max-w-[540px] mx-auto" data-reveal-group>
-            <div className="flex flex-wrap items-center justify-center gap-6">
-              <div
-                data-reveal-item
-                data-reveal="scale"
-                className="text-center"
-              >
-                <span className="block font-display text-2xl text-ink">1</span>
-                <span className="text-label-sm uppercase tracking-wide sm:tracking-widest text-ink-faint">person at a time</span>
-              </div>
-              <div className="w-px h-8 bg-cream-dark hidden sm:block" />
-              <div
-                data-reveal-item
-                data-reveal="scale"
-                className="text-center"
-              >
-                <span className="block font-display text-2xl text-ink">Sender-approved</span>
-                <span className="text-label-sm uppercase tracking-wide sm:tracking-widest text-ink-faint">opening</span>
-              </div>
-              <div className="w-px h-8 bg-cream-dark hidden sm:block" />
-              <div
-                data-reveal-item
-                data-reveal="scale"
-                className="text-center"
-              >
-                <span className="block font-display text-2xl text-ink">1</span>
-                <span className="text-label-sm uppercase tracking-wide sm:tracking-widest text-ink-faint">clear reason to reach out</span>
-              </div>
-            </div>
-            <p data-reveal="fade-up" className="text-center text-body-xs text-ink-muted mt-5 max-w-[390px] mx-auto leading-relaxed">
-              Nuncio is for the one person you&apos;d write to yourself — the message that only works if it actually sounds like you.
-            </p>
-          </section>
-
-          <VideoProof />
-          <details className="max-w-6xl mx-auto w-full" data-reveal="fade-up">
-            <summary className="px-6 py-4 cursor-pointer list-none text-center text-label-sm uppercase tracking-widest text-ink-faint font-medium hover:text-ink transition-colors">
-              Examples of considered first touches
-            </summary>
-            <ShowcaseStrip items={SHOWCASE_RECIPIENTS} />
-          </details>
-          <HowItWorks />
+              {/* Prior material stays reachable, off the main path. The scoped
+                  .idea-examples rule in globals.css overrides the scroll-reveal
+                  initial state so the contents are visible when opened after
+                  client-side navigation. */}
+              <details className="idea-examples group border-t border-cream-dark/60">
+                <summary className="px-6 py-5 cursor-pointer list-none flex items-center justify-center gap-2 text-label-sm uppercase tracking-widest text-ink-muted font-medium hover:text-ink transition-colors">
+                  <svg
+                    viewBox="0 0 16 16"
+                    aria-hidden
+                    className="w-3.5 h-3.5 transition-transform group-open:rotate-90"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  >
+                    <path d="M6 4l4 4-4 4" />
+                  </svg>
+                  A recorded video and worked examples
+                </summary>
+                <VideoProof />
+                <ShowcaseStrip items={SHOWCASE_RECIPIENTS} />
+                <HowItWorks />
+              </details>
+            </>
+          )}
 
           <section className="px-6 py-16 text-center">
             <h2 className="font-display text-3xl md:text-4xl tracking-tight mb-4">
-              {mode === "reconnect" ? "Send a reconnection card" : "Set up your representative"}
+              {mode === "reconnect" ? "Send a reconnection card" : "Start with an idea"}
             </h2>
             <p className="text-body-sm text-ink-muted mb-6">
               {mode === "reconnect"
                 ? "AI-assisted, but you approve every word."
-                : "Approve the opening. Set the boundaries for live answers."}
+                : "A passage, your take, a question worth answering. Nothing sends itself."}
             </p>
             <Link
-              href={mode === "reconnect" ? "/studio?mode=reconnect" : "/setup"}
+              href={mode === "reconnect" ? "/studio?mode=reconnect" : APP_ROUTES.idea}
               className="btn-press inline-flex items-center gap-2 rounded-xl bg-ink text-cream px-6 py-3.5 text-body-sm font-medium shadow-xl shadow-ink/15 hover:shadow-2xl hover:-translate-y-0.5 transition-[box-shadow,transform] duration-300 min-h-[44px]"
             >
-              {mode === "reconnect" ? "Create a reconnection card" : "Set up your representative"}
+              {mode === "reconnect" ? "Create a reconnection card" : "Start with an idea"}
               <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M3 8h10M9 4l4 4-4 4" />
               </svg>

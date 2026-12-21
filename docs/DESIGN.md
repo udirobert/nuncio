@@ -2,11 +2,11 @@
 
 ## Principles
 
-**1. The conversation is the product; the video is the artifact.**
-Per `docs/STRATEGY.md`, the live conversation is the product — the recorded video is the fallback artifact inside the live link. The UI exists to collect an input and deliver a first touch. Every design decision should reduce friction between "I want to reach this person" and "they're talking to my twin." Avoid feature creep in the interface.
+**1. Make the next step a choice.**
+Let recipients read, reply directly or decline without going through an avatar. In the [proposed pilot](./STRATEGY.md#editorial-review), show a text option before committing to a render. Keep approval to render distinct from approval to send.
 
-**2. Specificity must be visible.**
-The recipient should be able to tell, within the first few seconds, that the video was made for them. Vocal personalisation is not enough. The visual system should reference the recipient, the sender's offer, and the reason for reaching out.
+**2. Make authorship visible.**
+Give the original author credit next to the idea. Visually distinguish quotations, the sender’s interpretation and fictional scenes. Label an AI performer by role; never present the performer as the sender, recipient or an endorser. Preserve the existing `self` versus `persona` disclosure on live links.
 
 **3. Progress, not waiting.**
 Video generation takes 60–180 seconds. That time cannot be compressed. The UI must make it feel purposeful — show the user what the agent is doing at each stage, not just a spinner.
@@ -15,111 +15,49 @@ Video generation takes 60–180 seconds. That time cannot be compressed. The UI 
 The generated script should feel genuinely personalised, not templated. The UI should surface which specific details were used (e.g. "Referenced: your role at Stripe, your thread on ZK proofs") so the sender can verify before rendering.
 
 **5. One flow, no dead ends.**
-The happy path is: enter URLs → review script → render video → copy link. Every failure state should offer a clear next action — retry, edit, or skip — not a blank error screen.
+The existing recorded-video path is: enter URLs → review script → render video → copy link. Every failure state should offer a clear next action — retry, edit, or skip — not a blank error screen.
 
 ---
 
 ## User flow
 
-### Step 1 — Input
+### Idea Studio — browser-only drafting (`/studio/idea`)
+
+The sender drafts a reply to something they read. Nothing is generated, fetched, persisted or sent — the draft lives in the tab, so leaving or reloading loses it. Export is plain text to the clipboard or the illustrated piece via print-to-PDF; there is no hosted recipient view.
 
 ```
-┌──────────────────────────────────────────────┐
-│  Who is this for?                            │
-│                                              │
-│  LinkedIn URL  [________________________]    │
-│  Twitter/X     [________________________]    │
-│  Farcaster     [________________________]    │
-│  Other URL     [________________________]    │
-│                                              │
-│  Why should this conversation happen?        │
-│  [______________________________________]    │
-│                                              │
-│  What can you show them?                     │
-│  [Screenshot] [Proof point] [Relevant URL]   │
-│                                              │
-│  [Generate video →]                          │
-└──────────────────────────────────────────────┘
+Sender                          Review                     Recipient view
+──────                          ──────                     ──────────────
+1 · What stayed with you?   →   3 · Read it as they   →    The piece, exactly
+    passage, author, source,        will — five               as pasted or
+    your take                       editorial checks        printed: no
+2 · How would you tell it?        (fidelity, originality,   account, no
+    note / dispatch /             independence,             booking step
+    counterpoint, your name,      authorship, dignity)
+    closing question              → copy or print
 ```
 
-- All fields optional except at least one URL
-- Inline validation on blur (is this a valid profile URL?)
-- "Other URL" is a catch-all for personal sites, GitHub profiles, etc.
-- Sender context is not optional in practice: the product needs a reason, an offer, and at least one proof asset to make the video visually specific
-- Voice input can fill the same brief, but the structured brief remains the source of truth
+- The quoted passage stays verbatim and attributed; the take stays in the sender's voice
+- The dispatch is labelled fiction in the masthead and can carry Gabriel, a disclosed fictional AI newsreader, as an illustrated byline — never the sender, the author or a narration
+- The recipient review lists the five editorial checks (accuracy, more than a summary, independence, authorship, permission); copy/print unlock after one explicit confirmation, and editing any field resets it
+- Limits: no AI drafting, no public link, no send, no analytics on the draft. "Nothing is sent" is the contract
 
-### Step 2 — Agent progress
+### Recorded video — the existing path (`/studio`)
 
-```
-┌──────────────────────────────────────────────┐
-│  Building your video...                      │
-│                                              │
-│  ✓  Fetching profiles          0.8s          │
-│  ✓  Analysing context          2.1s          │
-│  ✓  Choosing visual hook       2.8s          │
-│  ◌  Writing script...                        │
-│  ○  Composing proof scene                    │
-│  ○  Rendering video                          │
-│                                              │
-│  Usually takes about 90 seconds.             │
-└──────────────────────────────────────────────┘
-```
+The original pipeline remains for personalized video and as the LiveLink fallback:
 
-- Each step lights up as it completes with a checkmark and elapsed time
-- The current step shows a subtle pulse animation
-- No estimated total time on individual steps — only a general "about 90 seconds" message
-- If any enrichment URLs failed (e.g. login wall), show a soft warning: "Couldn't access Twitter — continuing with LinkedIn only"
+1. **Input** — a profile URL plus the sender's name, brief and proof assets; voice input can fill the same brief, but the structured brief stays the source of truth.
+2. **Agent progress** — fetch, analyse, choose hook, write script, compose scenes (about 90 seconds), with per-step checks and soft warnings when enrichment fails.
+3. **Script and visual review** — the full script (≤200 words), source attributions and the visual plan are read before credits are spent.
+4. **Video ready** — the rendered clip with a shareable link and download; "generate another" resets cleanly.
 
-### Step 3 — Script and visual review
-
-```
-┌──────────────────────────────────────────────┐
-│  Review before rendering                     │
-│                                              │
-│  "Hey Sarah — I came across your work on     │
-│  the Stripe Atlas team and your recent post  │
-│  on cross-border payments was spot on.       │
-│  I'm building something in that space and   │
-│  think you'd have a sharp take on it..."     │
-│                                              │
-│  Based on: LinkedIn · Twitter (3 posts)     │
-│  Opening visual: Stripe Atlas post           │
-│  Proof visual: payments API screenshot       │
-│                                              │
-│  [Edit script]  [Render video →]             │
-└──────────────────────────────────────────────┘
-```
-
-- Full script is shown — sender reads before committing credits
-- Small attribution line shows which sources were used
-- Inline edit mode (simple textarea, not a separate page)
-- Word count indicator (200 word limit for avatar delivery)
-- Visual plan is shown before rendering: opening signal, proof asset, motion graphic, and close
-- Sender can replace an asset or remove a visual reference that feels weak
-
-### Step 4 — Video ready
-
-```
-┌──────────────────────────────────────────────┐
-│  ✓  Your video is ready                      │
-│                                              │
-│  [Video player — 16:9]                       │
-│                                              │
-│  [Copy link]  [Download]                            │
-│                                              │
-│  Generate another →                          │
-└──────────────────────────────────────────────┘
-```
-
-- Autoplay muted on arrival (user unmutes to watch)
-- Two CTAs: copy shareable link, download mp4
-- "Generate another" resets to step 1 with fields cleared
+Limits are unchanged: the video is authored from the sender's approved script, the share link is the front door, and the recipient still chooses how to continue.
 
 ---
 
 ## Live call-request UX (twin → human bridge)
 
-Per `docs/STRATEGY.md`, the live link is a personal front door — the recipient can ask the twin, request the sender now, or book time. The UI must never blur "request sent," "request accepted," and "sender is actually in the room."
+When chosen, the live link is a personal front door — the recipient can ask the twin, request the sender now, or book time. The UI must never blur "request sent," "request accepted," and "sender is actually in the room."
 
 ### Recipient (`CallRequestPanel` on `/live/[id]`)
 - Compact card below the twin controls; cream surface, Instrument Serif headline, muted mono labels — no new visual language.
