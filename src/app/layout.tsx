@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PersidianLinks } from "./PersidianLinks";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Instrument_Serif } from "next/font/google";
@@ -101,6 +102,7 @@ export default function RootLayout({
           >
             Support
           </Link>
+          <PersidianLinks current="nuncio" enquiry="Discuss an outreach project" />
         </footer>
       </body>
     </html>
