@@ -1,0 +1,27 @@
+{
+  "name": "nuncio_first_touch",
+  "description": "Research one public LinkedIn profile and draft one first-touch LinkedIn message for human review. Never sends.",
+  "executionType": "webhook",
+  "webhookUrl": "https://nuncio.persidian.com/api/keiki/research-and-draft",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Public https://www.linkedin.com/in/... person URL",
+        "maxLength": 2000
+      },
+      "senderBrief": {
+        "type": "string",
+        "description": "Who you are and why you want to reach out",
+        "maxLength": 1000
+      },
+      "senderName": {
+        "type": "string",
+        "maxLength": 100
+      }
+    },
+    "required": ["url", "senderBrief"]
+  }
+}

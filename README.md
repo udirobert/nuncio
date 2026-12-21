@@ -16,7 +16,7 @@ A dispatch can carry artwork you make yourself — see the [manual illustration 
 
 Find public LinkedIn profiles, see why each person matched and draft one message for review. This covers first-touch prospecting, not all of Sales Navigator.
 
-[Watch the 35-second sample](https://nuncio.persidian.com/keiki-monid.mp4) · [Run the preview and inspect the live Monid results](https://github.com/udirobert/nuncio/blob/keiki-monid/docs/KEIKI-MONID.md)
+[Watch the 35-second sample](https://nuncio.persidian.com/keiki-monid.mp4) · [Run the preview and inspect the live Monid results](./docs/KEIKI-MONID.md)
 
 The recording uses fictional profiles. A separate live Monid check returned three prospects and one profile read for **$0.00 in lookup costs**. Keiki iMessage access is pending; nothing is sent to prospects.
 

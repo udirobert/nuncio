@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nuncio — Keiki × Monid local preview</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/preview.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <span class="brand"><img src="/favicon.svg" alt="" width="18" height="18"> nuncio</span>
+  <span class="kicker">KEIKI × MONID</span>
+  <span class="mode-badge" id="modeBadge">Local preview</span>
+</header>
+
+<main class="layout">
+  <section class="left" aria-label="Intro and receipt">
+    <h1 class="display">Who should I <br><em>reach out</em> to?</h1>
+    <p class="subhead">Find prospects. Pick one. Draft the first message. No Sales Navigator seat.</p>
+
+    <div class="ledger" aria-label="Lookup receipt">
+      <div class="ledger-head">Lookup receipt · this session</div>
+      <div class="ledger-row"><span>People searches</span><span id="ledgerSearch">—</span></div>
+      <div class="ledger-row"><span>Profile reads</span><span id="ledgerProfiles">—</span></div>
+      <div class="ledger-row"><span>Monid lookup cost</span><span id="ledgerCost">—</span></div>
+    </div>
+
+    <details class="proof">
+      <summary>See verified Monid run</summary>
+      <div class="proof-body">
+        <div class="proof-row"><span>Separate live check</span><span>Dec 20, 2026</span></div>
+        <div class="proof-row"><span>3 ranked profiles → 1 selected → 142-character local draft</span></div>
+        <div class="proof-row"><span>Search $0.00 + profile $0.00</span></div>
+        <div class="proof-note">Monid lookups only. No iMessage or paid model.<br>Not connected to iMessage.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="thread" aria-label="First touch conversation">
+    <div class="thread-head">
+      <span>First touch</span>
+      <button type="button" id="resetBtn" class="ghost">Restart</button>
+    </div>
+
+    <div class="scroll" id="scroll" tabindex="0" aria-live="polite">
+      <div class="msg agent">
+        <p>Who are you trying to reach? I’ll rank the matches by what matters to you.</p>
+      </div>
+
+      <form id="searchForm" class="composer" aria-label="Prospect search">
+        <label class="field">
+          <span class="field-label">Search</span>
+          <input id="searchText" type="text" autocomplete="off"
+                 value="Find 3 Heads of Growth in San Francisco">
+        </label>
+        <label class="field">
+          <span class="field-label">What matters to you?</span>
+          <input id="priorityText" type="text" autocomplete="off"
+                 value="developer onboarding" maxlength="100">
+        </label>
+        <details class="extra">
+          <summary>More filters</summary>
+          <label class="field">
+            <span class="field-label">Keywords (optional)</span>
+            <input id="keywordsText" type="text" autocomplete="off" maxlength="200" placeholder="e.g. plg">
+          </label>
+        </details>
+        <button type="submit" id="findBtn" class="primary" disabled>Find prospects →</button>
+        <p class="quota-note" id="quotaNote">Connecting…</p>
+      </form>
+
+      <div id="feed"></div>
+    </div>
+  </section>
+</main>
+
+<script src="/preview.js"></script>
+</body>
+</html>

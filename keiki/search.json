@@ -1,0 +1,43 @@
+{
+  "name": "nuncio_find_prospects",
+  "description": "Search public LinkedIn prospect rows (name, role, company, location, headline, profile URL) and rank them on the sender's words. Returns evidence only — never sends anything.",
+  "executionType": "webhook",
+  "webhookUrl": "https://nuncio.persidian.com/api/keiki/search",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "title": {
+        "type": "string",
+        "description": "Role or title filter, e.g. Head of Growth",
+        "maxLength": 120
+      },
+      "company": {
+        "type": "string",
+        "description": "Company name filter",
+        "maxLength": 120
+      },
+      "location": {
+        "type": "string",
+        "description": "Location filter, e.g. San Francisco",
+        "maxLength": 120
+      },
+      "keywords": {
+        "type": "string",
+        "description": "Plain keywords narrowing results; every word must match",
+        "maxLength": 200
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Max results to return",
+        "minimum": 1,
+        "maximum": 10
+      },
+      "priority": {
+        "type": "string",
+        "description": "The sender's stated focus as plain text, used to rank — never sent to Monid",
+        "maxLength": 100
+      }
+    }
+  }
+}
