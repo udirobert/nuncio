@@ -4,7 +4,7 @@ import { checkRateLimit, getClientId, RATE_LIMITS } from "@/lib/rate-limit";
 import { applyPost, checkPre, subjectForRequest } from "@/lib/governance/service";
 import { traced } from "@/lib/neatlogs";
 import { TinyFishApiError } from "@/lib/tinyfish";
-import { chatCompletion } from "@/lib/llm";
+import { CHANNEL_GUIDELINES, draftChannelMessage } from "@/lib/pipeline/channel-draft";
 import {
   buildOutreachIntent,
   buildSenderProfile,
@@ -34,17 +34,6 @@ const MAX_BRIEF_LENGTH = 4000;
 const PRODUCT_URL = "https://nuncio.persidian.com";
 const PLANS_URL = "https://nuncio.persidian.com/pricing?source=mcp";
 
-const CHANNEL_GUIDELINES: Record<string, string> = {
-  email:
-    "Write a short email (subject line + 2-3 sentence body). Professional but warm. Include a clear CTA to open a personal first-touch link — the sender's AI twin can answer questions on the other side.",
-  linkedin:
-    "Write a LinkedIn DM. Keep it under 300 characters. Casual-professional tone. Reference something specific about the recipient.",
-  twitter:
-    "Write a tweet or Twitter DM. Max 280 characters for tweet, slightly longer for DM. Punchy, no fluff.",
-  whatsapp:
-    "Write a WhatsApp message. Very casual, 1-2 sentences max. Like texting a colleague.",
-};
-
 const DEMO_RESULT = {
   ok: true,
   tool: "nuncio.research-and-draft",
@@ -69,28 +58,6 @@ const DEMO_RESULT = {
     plansUrl: PLANS_URL,
   },
 };
-
-async function draftChannelMessage(input: {
-  channel: string;
-  recipientName: string;
-  senderName?: string;
-  script: string;
-  recentActivity?: string;
-}): Promise<string> {
-  const guidelines = CHANNEL_GUIDELINES[input.channel] || CHANNEL_GUIDELINES.email;
-  const systemPrompt =
-    "You draft short outreach messages to accompany a personal first-touch link. Write ONLY the message — no preamble, no quotes, no explanation. The message should feel human, create curiosity about the link without spoiling it, reference something specific to the recipient, and be ready to copy-paste as-is.";
-  const userMessage = `Draft a ${input.channel} message for:
-- Recipient: ${input.recipientName}
-- Sender: ${input.senderName || "the sender"}
-- Twin's talking points: ${input.script.slice(0, 300)}
-${input.recentActivity ? `- Recipient's recent activity: ${input.recentActivity.slice(0, 400)}` : ""}
-
-GUIDELINES: ${guidelines}
-${input.channel === "email" ? "\nFormat as:\nSubject: [subject line]\n\n[body]" : ""}`;
-
-  return chatCompletion(systemPrompt, userMessage, { maxTokens: 300 });
-}
 
 export async function GET() {
   return NextResponse.json({

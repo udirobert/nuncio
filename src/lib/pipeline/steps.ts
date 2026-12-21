@@ -20,6 +20,7 @@ import { formatResearchSummary, formatProfileSummary, formatScriptDraft, formatR
 import { applyPost } from "@/lib/governance/service";
 import type { GovernanceSubject } from "@/lib/governance/types";
 import { mark, traced } from "@/lib/neatlogs";
+import { FORBIDDEN_TERMS } from "./channel-draft";
 
 // ── Types ────────────────────────────────────────────────────────────
 
@@ -512,11 +513,6 @@ export async function generateOutreachScript(
 }
 
 // ── Step 4: Review ───────────────────────────────────────────────────
-
-const FORBIDDEN_TERMS = [
-  "guaranteed", "guarantee", "100%", "no risk", "risk-free",
-  "act now", "limited time", "buy now", "click here",
-];
 
 export async function reviewScript(
   scriptResult: ScriptResult,
