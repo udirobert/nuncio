@@ -109,8 +109,8 @@ rsync -az --delete \
   --exclude='.git' \
   --exclude='.env' --exclude='.env.*' \
   --exclude='*.log' \
-  --exclude='pnpm-lock.yaml' \
   --exclude='.data' \
+  --exclude='.release-*' \
   --exclude='.DS_Store' \
   ./ "${REMOTE}:${REMOTE_DIR}/"
 
