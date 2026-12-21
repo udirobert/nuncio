@@ -2,7 +2,9 @@
 
 **Who should I reach out to first?** Find a shortlist, check the evidence, then draft a personalized opener. This replaces the prospect search, profile review and first draft a founder might otherwise use a Sales Navigator seat for. It does not provide InMail, bulk outreach, contact details or automated sending.
 
-[Watch the sample (35 seconds)](https://nuncio.persidian.com/keiki-monid.mp4) · [Recording in this repo](../public/keiki-monid.mp4) · [Contest branch](https://github.com/udirobert/nuncio/tree/keiki-monid)
+[Watch the sample (35 seconds)](https://nuncio.persidian.com/keiki-monid.mp4) · [Contest branch](https://github.com/udirobert/nuncio/tree/keiki-monid)
+
+The recording is hosted on the production site rather than committed here — video files don't belong in the git tree. The bit-identical source lives in `artifacts/keiki/` locally.
 
 ## What works today
 
