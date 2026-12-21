@@ -12,8 +12,8 @@ The recording is hosted on the production site rather than committed here — vi
 | --- | --- |
 | Recording and default local preview | Three fictional prospects. Search, inspect the reason, choose one person, edit or copy a draft. No external lookups. |
 | Local preview with `--live` | Real public LinkedIn search and enrichment through Monid. Both preview modes use local rules for writing and edits, not a paid model. |
-| HTTPS callbacks | The routes below are designed to return 503 until configured. Local signatures test the handler, not Keiki delivery. |
-| Keiki iMessage | Access, registration and a real Messages recording are pending. This is not a live iMessage demo. |
+| HTTPS callbacks | **Live since December 21, 2026.** Signed requests verified end-to-end in production; unsigned or stale requests return 401. |
+| Keiki agent | **Live since December 21, 2026.** The nuncio agent is registered on Keiki with both tools and completes the full flow in the dashboard test thread against production. A real iMessage thread on the shared line is the remaining evidence step. |
 
 ## Live Monid check · December 20, 2026
 
@@ -55,6 +55,7 @@ For real lookups, stop the sample server, set `MONID_API_KEY` in the ignored `.e
 
 ## Release checklist
 
+- **Integration live December 21, 2026 (evening).** The nuncio agent is registered on Keiki through the partner deployments API with both tools and identity signing; signed search and draft verified against production with zero-cost Monid receipts; the dashboard test thread completed search → evidence → hook + source → draft verbatim → fact-check reminder. Two production fixes shipped the same day: `FLATKEY_MODEL` pinned to a non-reasoning model in the server environment, and the first-touch token budget raised (`fb0cfaf`). Remaining before the follow-up post: a real iMessage thread on the shared line (join code issued per agent — see the status note above), then record that thread.
 - First post [published December 21, 2026](https://x.com/persidiandotcom/status/2134836531693031929) with the narrated launch film attached natively, tagging `@onkeiki` and `@MonidHQ`. The narrated film is a promotional cut of the same product surfaces; the bit-identical sample recording remains at the production URL above, and the live Monid check is documented separately in this file.
 - [Submission form](https://forms.gle/uPD9ynYhXwpuWFUZ7) submitted December 21, 2026 — confirmation "Your response has been recorded". The form carries the contest-branch link. The announced December 19 midnight PT deadline had passed; the form was still open, but an open form is not confirmation of late eligibility.
 - Follow-up: quote the first post only after real Keiki iMessage delivery is verified. Show the actual conversation, not the local preview.
