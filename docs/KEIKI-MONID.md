@@ -43,6 +43,8 @@ For real lookups, stop the sample server, set `MONID_API_KEY` in the ignored `.e
 
 ## Connect Keiki when access is available
 
+**Production configuration status (2026-12-21):** step 1 is done — `MONID_API_KEY` (scoped to the Runs group only) and a strong `KEIKI_IDENTITY_SECRET` are set in the production environment. All three `/api/keiki/*` routes answer 401 to unsigned requests instead of 503, and a correctly signed search returns ranked prospects with a `costUsd: 0` Monid receipt. Steps 2–5 remain open until Keiki access is available; the shared secret lives only in the server environment (canonical copy `~/nuncio-env.txt` on the host).
+
 1. Configure `MONID_API_KEY` and a strong `KEIKI_IDENTITY_SECRET` (minimum 16 characters) in the server environment only. The hosted draft uses nuncio’s [model-backed writer](../src/lib/pipeline/channel-draft.ts); model and channel charges may apply. Never put keys in tool JSON or the browser.
 2. Set the identity callback to `https://nuncio.persidian.com/api/keiki/identity` using the same shared secret. A valid request returns `{ "userId": null }`; conversations have no account privileges.
 3. Register [nuncio_find_prospects](../keiki/search.json) and [nuncio_first_touch](../keiki/tool.json) via `POST /api/v1/developer/tools` with an agent-bound developer key. Use the [agent instructions](../keiki/instructions.md). The tools post to `/api/keiki/search` and `/api/keiki/research-and-draft` respectively.
