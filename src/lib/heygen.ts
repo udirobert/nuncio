@@ -49,7 +49,7 @@ export interface VideoStatus {
  * The Video Agent handles scene composition, avatar selection, and rendering
  * from a structured prompt — the recommended approach for agentic workflows.
  *
- * Falls back to /v2/video/generate direct API if Video Agent is unavailable.
+ * Falls back to /v3/videos direct API if Video Agent is unavailable.
  * Both paths use the Avatar V engine.
  */
 export async function createVideo(
@@ -145,13 +145,7 @@ export async function getAvatars(filter?: AvatarFilter): Promise<HeyGenAvatar[]>
     headers: heygenHeaders(),
   });
   if (!response.ok) {
-    // Fallback to v2 if v3 fails
-    const v2Response = await fetchWithRetry(`${HEYGEN_BASE_URL}/v2/avatars`, {
-      headers: heygenHeaders(),
-    });
-    if (!v2Response.ok) throw new Error("Failed to fetch avatars");
-    const v2Data = await v2Response.json();
-    return v2Data.data?.avatars || v2Data.data || [];
+    throw new Error("Failed to fetch avatars");
   }
   const data = await response.json();
   const looks = data.data || [];
@@ -191,13 +185,7 @@ export async function getVoices(filter?: VoiceFilter): Promise<HeyGenVoice[]> {
     headers: heygenHeaders(),
   });
   if (!response.ok) {
-    // Fallback to v2 if v3 fails
-    const v2Response = await fetchWithRetry(`${HEYGEN_BASE_URL}/v2/voices`, {
-      headers: heygenHeaders(),
-    });
-    if (!v2Response.ok) throw new Error("Failed to fetch voices");
-    const v2Data = await v2Response.json();
-    return v2Data.data?.voices || v2Data.data || [];
+    throw new Error("Failed to fetch voices");
   }
   const data = await response.json();
   const voices = data.data || [];
@@ -224,7 +212,7 @@ export interface VideoCustomization {
 }
 
 /**
- * Direct /v2/video/generate API — Avatar V scene composition.
+ * Direct /v3/videos API — single avatar scene composition.
  * Used as fallback if Video Agent is unavailable.
  */
 async function createVideoDirect(
@@ -241,25 +229,22 @@ async function createVideoDirect(
     throw new Error("HEYGEN_AVATAR_ID and HEYGEN_VOICE_ID must be configured");
   }
 
+  // v3 measures the canvas as aspect ratio + resolution rather than raw
+  // dimensions; map the caller's width/height intent onto that.
+  const aspectRatio = width === height ? "1:1" : width > height ? "16:9" : "9:16";
+
   const payload: Record<string, unknown> = {
-    video_inputs: [
-      {
-        character: {
-          type: "avatar",
-          avatar_id: avatarId,
-        },
-        voice: {
-          type: "text",
-          input_text: script,
-          voice_id: voiceId,
-        },
-      },
-    ],
-    dimension: {
-      width,
-      height,
-    },
+    type: "avatar",
+    avatar_id: avatarId,
+    voice_id: voiceId,
+    script,
+    aspect_ratio: aspectRatio,
+    resolution: "1080p",
   };
+
+  if (customization?.captions) {
+    payload.caption = { style: "default" };
+  }
 
   // Apply background from customization or from Melius assets
   const bgUrl = customization?.background?.type === "image"
@@ -267,24 +252,16 @@ async function createVideoDirect(
     : assetUrls?.[0];
 
   if (customization?.background?.type === "color") {
-    (payload.video_inputs as Record<string, unknown>[])[0] = {
-      ...((payload.video_inputs as Record<string, unknown>[])[0]),
-      background: {
-        type: "color",
-        value: customization.background.value,
-      },
+    payload.background = {
+      type: "color",
+      value: customization.background.value,
     };
   } else if (bgUrl) {
     // Covers: user's explicit image background, or Melius assetUrls[0] as fallback
-    payload.video_inputs = [
-      {
-        ...((payload.video_inputs as Record<string, unknown>[])[0]),
-        background: {
-          type: "image",
-          url: bgUrl,
-        },
-      },
-    ];
+    payload.background = {
+      type: "image",
+      url: bgUrl,
+    };
   }
 
   // Add callback URL for webhook-based completion if PUBLIC_URL is set
@@ -294,17 +271,39 @@ async function createVideoDirect(
     payload.callback_url = `${base}/api/webhook/heygen`;
   }
 
-  const response = await fetchWithRetry(`${HEYGEN_BASE_URL}/v2/video/generate`, {
-    method: "POST",
-    headers: heygenHeaders({
-      "Content-Type": "application/json",
-    }),
-    body: JSON.stringify(payload),
-  });
+  const createOnce = async (engine?: Record<string, unknown>) => {
+    const body = engine ? { ...payload, engine } : payload;
+    return fetchWithRetry(`${HEYGEN_BASE_URL}/v3/videos`, {
+      method: "POST",
+      headers: heygenHeaders({
+        "Content-Type": "application/json",
+      }),
+      body: JSON.stringify(body),
+    });
+  };
 
-  if (!response.ok) {
-    const error = await response.text();
-    throw new Error(`HeyGen API error: ${response.status} — ${error}`);
+  // Engine preference: Avatar 6 Turbo is the current best quality-per-credit
+  // engine, but some looks predate it; Avatar IV is the broad-support default;
+  // Avatar III covers legacy avatars like the original photo pipeline. Try
+  // each in order, stepping down only when the look rejects the engine.
+  const engineChain: Array<Record<string, unknown> | undefined> = [
+    { type: "heygen-avatar-6-turbo" },
+    undefined,
+    { type: "avatar_iii" },
+  ];
+  let response: Response | null = null;
+  let lastError = "";
+  for (const engine of engineChain) {
+    response = await createOnce(engine);
+    if (response.ok) break;
+    lastError = await response.text();
+    if (!/does not support|not supported|ineligible/i.test(lastError)) {
+      throw new Error(`HeyGen API error: ${response.status} — ${lastError}`);
+    }
+    response = null;
+  }
+  if (!response || !response.ok) {
+    throw new Error(`HeyGen API error: no supported engine — ${lastError}`);
   }
 
   const data = await response.json();
@@ -400,7 +399,7 @@ export async function getVideoStatus(videoId: string): Promise<VideoStatus> {
 }
 
 async function getDirectVideoStatus(videoId: string): Promise<VideoStatus | null> {
-  const response = await fetchWithRetry(`${HEYGEN_BASE_URL}/v1/video_status.get?video_id=${videoId}`, {
+  const response = await fetchWithRetry(`${HEYGEN_BASE_URL}/v3/videos/${videoId}`, {
     headers: heygenHeaders(),
   });
 
@@ -465,6 +464,8 @@ function normaliseStatus(status: unknown): VideoStatus["status"] {
 
 /**
  * Translate a video to another language using HeyGen Video Translate + Lipsync.
+ * v3 translations take the source as a URL rather than a generation id, so the
+ * finished video's delivery URL is resolved first.
  */
 export async function translateVideo(
   videoId: string,
@@ -474,14 +475,26 @@ export async function translateVideo(
     throw new Error("HEYGEN_API_KEY is not configured");
   }
 
-  const response = await fetchWithRetry(`${HEYGEN_BASE_URL}/v1/video_translate`, {
+  const videoRes = await fetchWithRetry(`${HEYGEN_BASE_URL}/v3/videos/${videoId}`, {
+    headers: heygenHeaders(),
+  });
+  if (!videoRes.ok) {
+    throw new Error(`Translation failed: could not resolve source video ${videoId}`);
+  }
+  const videoData = await videoRes.json();
+  const videoUrl = videoData.data?.video_url;
+  if (!videoUrl) {
+    throw new Error("Translation failed: source video is not rendered yet");
+  }
+
+  const response = await fetchWithRetry(`${HEYGEN_BASE_URL}/v3/video-translations`, {
     method: "POST",
     headers: heygenHeaders({
       "Content-Type": "application/json",
     }),
     body: JSON.stringify({
-      video_id: videoId,
-      target_language: targetLanguage,
+      video: { type: "url", url: videoUrl },
+      output_languages: [targetLanguage],
     }),
   });
 
@@ -492,7 +505,7 @@ export async function translateVideo(
 
   const data = await response.json();
   return {
-    translationId: data.data?.video_translate_id || data.data?.id,
+    translationId: data.data?.video_translate_id || data.data?.translation_id || data.data?.id,
   };
 }
 

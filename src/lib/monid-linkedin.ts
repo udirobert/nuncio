@@ -8,7 +8,7 @@
  */
 
 const MONID_API_BASE = "https://api.monid.ai/v1";
-const REQUEST_TIMEOUT_MS = 12_000;
+const REQUEST_TIMEOUT_MS = 30_000;
 const MAX_NAME_LENGTH = 200;
 const MAX_HOOK_LENGTH = 300;
 
