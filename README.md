@@ -10,6 +10,8 @@
 
 No account or credits required. The draft stays in browser memory and is lost on reload. Idea Studio does not fetch the source, generate a video, publish a link or send messages. The [field pilot](./docs/STRATEGY.md#first-experiment) is a separate, proposed experiment.
 
+A dispatch can carry artwork you make yourself — see the [manual illustration guide](./docs/FUSER.md).
+
 ### Keiki × Monid | Who should I reach out to first?
 
 Find public LinkedIn profiles, see why each person matched and draft one message for review. This covers first-touch prospecting, not all of Sales Navigator.

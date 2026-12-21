@@ -13,6 +13,8 @@ import {
   sourceLooksLikeUrl,
 } from "@/lib/idea";
 import type { IdeaDraft, IdeaFormat } from "@/lib/idea";
+import { DispatchScene, newScene, WALK_SCENE } from "./dispatch-scene";
+import type { SceneState } from "./dispatch-scene";
 
 /**
  * The idea studio — a three-step, entirely local drafting desk. Nothing is
@@ -97,7 +99,8 @@ const REVIEW_CHECKS = [
   "I have permission to use this material.",
 ] as const;
 
-type FieldErrors = Partial<Record<keyof IdeaDraft, string>>;
+type ValidationField = keyof IdeaDraft | "scene-alt";
+type FieldErrors = Partial<Record<ValidationField, string>>;
 
 const inputClass = (invalid: boolean) =>
   `w-full rounded-xl border bg-white px-4 py-3 text-body-sm scroll-mt-24 transition-[color,background-color,border-color,opacity,box-shadow,transform] ${
@@ -127,6 +130,7 @@ export default function IdeaStudio() {
 
   const [step, setStep] = useState(startWithExample ? 2 : 1);
   const [draft, setDraft] = useState<IdeaDraft>(startWithExample ? { ...WALK_EXAMPLE } : EMPTY_DRAFT);
+  const [scene, setScene] = useState<SceneState>(() => newScene(startWithExample));
   const [exampleLoaded, setExampleLoaded] = useState(startWithExample);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [reviewed, setReviewed] = useState(false);
@@ -159,23 +163,41 @@ export default function IdeaStudio() {
     // Any edit voids the review.
     clearReview();
     setErrors((e) => (e[key] ? { ...e, [key]: undefined } : e));
-    // Editing what the source *is* retires the example's city artwork.
+    // Editing what the source *is* retires the example's city artwork — and
+    // its sample scene text, unless the sender has already made it their own.
     if (key === "author" || key === "source" || key === "passage") {
       setExampleLoaded(false);
+      setScene((s) => (s.scene === WALK_SCENE ? { ...s, scene: "" } : s));
+    }
+  }
+
+  // The scene panel lives outside the draft — the image is a data URL that
+  // must never be stringified into the draft or the exported text.
+  function updateScene(patch: Partial<SceneState>) {
+    setScene((s) => ({ ...s, ...patch }));
+    clearReview();
+    if (patch.alt !== undefined) {
+      setErrors((e) => (e["scene-alt"] ? { ...e, "scene-alt": undefined } : e));
     }
   }
 
   function editedFrom(loaded: boolean) {
     const base = loaded ? WALK_EXAMPLE : EMPTY_DRAFT;
-    return JSON.stringify(draft) !== JSON.stringify(base);
+    const initial = newScene(loaded);
+    return (
+      JSON.stringify(draft) !== JSON.stringify(base) ||
+      !!scene.image ||
+      scene.scene !== initial.scene ||
+      scene.direction !== initial.direction
+    );
   }
 
   function loadExample() {
-    const touched = draft.author || draft.source || draft.passage || draft.take;
-    if (touched && editedFrom(false) && !window.confirm("Replace what you've written with the fictional example?")) {
+    if (editedFrom(exampleLoaded) && !window.confirm("Replace what you've written with the fictional example?")) {
       return;
     }
     setDraft({ ...WALK_EXAMPLE });
+    setScene(newScene(true));
     setExampleLoaded(true);
     setErrors({});
     clearReview();
@@ -187,16 +209,21 @@ export default function IdeaStudio() {
       return;
     }
     setDraft(EMPTY_DRAFT);
+    setScene(newScene(false));
     setExampleLoaded(false);
     setErrors({});
     clearReview();
     setStep(1);
   }
 
-  function focusFirstInvalid(e: FieldErrors, order: (keyof IdeaDraft)[]) {
-    const first = order.find((k) => e[k]);
+  // `order` is DOM order — the first invalid field gets focus. If it lives
+  // inside a closed <details>, open it synchronously so the target is visible.
+  function focusFirstInvalid(errors: FieldErrors, order: ValidationField[]) {
+    const first = order.find((field) => errors[field]);
     if (!first) return;
     const el = document.getElementById(`idea-${first}`);
+    const details = el?.closest("details");
+    if (details) details.open = true;
     el?.scrollIntoView({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
     el?.focus({ preventScroll: true });
   }
@@ -224,8 +251,11 @@ export default function IdeaStudio() {
     if (draft.format === "dispatch" && !draft.headline.trim()) {
       e.headline = "The dispatch needs your imagined headline.";
     }
+    if (draft.format === "dispatch" && scene.image && !scene.alt.trim()) {
+      e["scene-alt"] = "Add a short description for readers who can’t see the image.";
+    }
     setErrors(e);
-    focusFirstInvalid(e, ["sender", "question", "headline"]);
+    focusFirstInvalid(e, ["headline", "scene-alt", "sender", "question"]);
     return Object.keys(e).length === 0;
   }
 
@@ -246,7 +276,12 @@ export default function IdeaStudio() {
     }
   }
 
-  const art = exampleLoaded && draft.format === "dispatch" ? "city" : "hills";
+  const art =
+    draft.format === "dispatch" && scene.image
+      ? { src: scene.image, alt: scene.alt.trim() }
+      : exampleLoaded && draft.format === "dispatch"
+        ? "city"
+        : "hills";
   const widthClass =
     step === 1 ? "max-w-[600px] mx-auto" : step === 3 ? "max-w-[1050px] mx-auto" : "max-w-[1160px] mx-auto";
 
@@ -479,6 +514,7 @@ export default function IdeaStudio() {
                       />
                       <FieldError id="idea-headline-error" message={errors.headline} />
                     </div>
+                    <DispatchScene scene={scene} onChange={updateScene} altError={errors["scene-alt"]} />
                     <label className="flex items-start gap-3 rounded-xl border border-cream-dark bg-white px-4 py-3 cursor-pointer">
                       <input
                         type="checkbox"

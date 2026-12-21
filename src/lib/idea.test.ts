@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { WALK_EXAMPLE, ideaText, sourceHref, sourceLooksLikeUrl } from "./idea";
+import { SCENE_DIRECTIONS, WALK_EXAMPLE, ideaText, sceneBrief, sourceHref, sourceLooksLikeUrl } from "./idea";
 import type { IdeaDraft } from "./idea";
 
 const BASE: IdeaDraft = {
@@ -115,5 +115,47 @@ describe("ideaText", () => {
     const text = ideaText(WALK_EXAMPLE);
     expect(text).toContain(WALK_EXAMPLE.source); // "(fictional essay)" is part of the citation
     expect(text).toMatch(/fiction/i);
+  });
+
+  it("never carries scene fields — the clipboard is text only", () => {
+    const withScene = { ...WALK_EXAMPLE, scene: "PRIVATE_SCENE", image: "data:image/webp;base64,PRIVATE_IMAGE" };
+    expect(ideaText(withScene)).toBe(ideaText(WALK_EXAMPLE));
+  });
+});
+
+describe("sceneBrief", () => {
+  const SCENE = "A child crosses a former six-lane road in one short walk.";
+
+  it("is empty without a scene", () => {
+    expect(sceneBrief("", "future")).toBe("");
+    expect(sceneBrief("   ", "metaphor")).toBe("");
+  });
+
+  it("preserves the sender's scene verbatim and ends with the fixed art direction", () => {
+    const brief = sceneBrief(`  ${SCENE}  `, "future");
+    expect(brief).toContain(SCENE);
+    expect(brief).toContain("21:9 editorial illustration");
+    expect(brief).toContain("No lettering, logos, portraits or identifiable people");
+    expect(brief).not.toContain("  \n");
+  });
+
+  it("gives each direction its prescribed cue", () => {
+    expect(sceneBrief(SCENE, "future")).toContain("2030");
+    expect(sceneBrief(SCENE, "metaphor")).toContain("physical object");
+    expect(sceneBrief(SCENE, "contrast")).toContain("identical viewpoint");
+    // all three keep the sender's scene and the fixed art direction
+    for (const d of Object.keys(SCENE_DIRECTIONS) as (keyof typeof SCENE_DIRECTIONS)[]) {
+      const brief = sceneBrief(SCENE, d);
+      expect(brief).toContain(SCENE);
+      expect(brief).toContain("21:9 editorial illustration");
+    }
+  });
+
+  it("never includes draft material — no author, passage, headline or take", () => {
+    const brief = sceneBrief(SCENE, "contrast");
+    for (const leaked of [WALK_EXAMPLE.author, WALK_EXAMPLE.passage, WALK_EXAMPLE.headline, WALK_EXAMPLE.take, BASE.author, BASE.passage]) {
+      expect(brief).not.toContain(leaked);
+    }
+    expect(brief).not.toMatch(/Maya Chen|walkable city \(fictional/);
   });
 });

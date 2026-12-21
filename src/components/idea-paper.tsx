@@ -14,7 +14,7 @@ import { sourceHref } from "@/lib/idea";
  * rather than the piece itself.
  */
 
-export type IdeaArt = "city" | "hills";
+export type IdeaArt = "city" | "hills" | { src: string; alt: string };
 
 function SourceLine({ draft, className = "" }: { draft: IdeaDraft; className?: string }) {
   const href = sourceHref(draft.source);
@@ -220,6 +220,17 @@ function HillsArt() {
 }
 
 export function IdeaIllustration({ art }: { art: IdeaArt }) {
+  if (typeof art === "object") {
+    return (
+      <figure>
+        {/* eslint-disable-next-line @next/next/no-img-element -- local unoptimized artwork, never uploaded */}
+        <img src={art.src} alt={art.alt} className="block w-full max-h-[22rem] object-contain" />
+        <figcaption className="mt-2 font-mono text-label-base text-ink-muted">
+          AI illustration · imagined scene
+        </figcaption>
+      </figure>
+    );
+  }
   return art === "city" ? <CityArt /> : <HillsArt />;
 }
 

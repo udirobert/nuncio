@@ -51,6 +51,41 @@ export const WALK_EXAMPLE: IdeaDraft = {
 };
 
 /**
+ * Sender-directed illustration for the dispatch format — a private prompt
+ * the sender may paste into their own image tool (e.g. Fuser). It contains
+ * only the scene they describe plus a fixed art direction; the draft's
+ * quote, headline, source, author, sender and take are never folded in.
+ */
+export const SCENE_DIRECTIONS = {
+  future: {
+    label: "Imagined future",
+    direction:
+      "Show one everyday consequence of this change in 2030. Frame the setting at street level and let a small human action reveal what changed.",
+  },
+  metaphor: {
+    label: "Visual metaphor",
+    direction:
+      "Make the central tension visible through one surprising physical object. Use strong silhouettes and leave space around it.",
+  },
+  contrast: {
+    label: "Before and after",
+    direction:
+      "Show the same place twice from an identical viewpoint. Change just one detail across the two halves to reveal the contrast.",
+  },
+} as const;
+
+export type SceneDirection = keyof typeof SCENE_DIRECTIONS;
+
+export function sceneBrief(scene: string, direction: SceneDirection): string {
+  if (!scene.trim()) return "";
+  return [
+    scene.trim(),
+    SCENE_DIRECTIONS[direction].direction,
+    "Wide 21:9 editorial illustration for a fictional dispatch. Screen print on warm ivory paper, ink shadows, cobalt and terracotta accents. No lettering, logos, portraits or identifiable people.",
+  ].join("\n\n");
+}
+
+/**
  * A source is only linkable when it is a plain absolute http(s) URL with a
  * hostname — never a credential-bearing, malformed or non-web scheme, so a
  * citation can never be rendered as a clickable trap.
