@@ -88,6 +88,20 @@ if ! sshq "test -f ${RUN_HELPER} || test -f ${RUN_HELPER_HOME}" 2>/dev/null; the
 fi
 echo "   ✓ run helper present"
 
+# Tag the outgoing image before the build replaces ${IMAGE}. The container
+# records the image ID, so this remains correct even when it was started from
+# a different tag.
+OUTGOING_IMAGE=$(sshq "sudo docker inspect ${CONTAINER} --format '{{.Image}}' 2>/dev/null" || true)
+if [ -z "${OUTGOING_IMAGE}" ]; then
+  echo "✗ cannot inspect outgoing container image — refusing to deploy without a rollback target."
+  exit 1
+fi
+if ! sshq "sudo docker tag ${OUTGOING_IMAGE} ${IMAGE%:*}:previous-deploy" >/dev/null; then
+  echo "✗ cannot tag outgoing image as ${IMAGE%:*}:previous-deploy — refusing to deploy without rollback."
+  exit 1
+fi
+echo "   ✓ rollback tag: ${IMAGE%:*}:previous-deploy"
+
 echo "→ [1/4] Syncing code to ${REMOTE}:${REMOTE_DIR}..."
 rsync -az --delete \
   --exclude='node_modules' \
@@ -148,10 +162,8 @@ fi
 echo "   ✓ Image ${IMAGE} built successfully (created ${IMAGE_CREATED})"
 
 echo "→ [3/4] Swapping container..."
-# Tag the outgoing image for rollback before touching anything.
-ssh -o ConnectTimeout=10 "${REMOTE}" \
-  "sudo docker tag ${IMAGE} ${IMAGE%:*}:previous-deploy 2>/dev/null; echo 'rollback tag set'"
-# Stop and remove the old container.
+# Stop and remove the old container. Its image was tagged for rollback before
+# the build, while it still identified the outgoing deployment.
 ssh -o ConnectTimeout=10 "${REMOTE}" \
   "sudo docker stop ${CONTAINER} 2>/dev/null; sudo docker rm ${CONTAINER} 2>/dev/null; echo 'old container removed'"
 
