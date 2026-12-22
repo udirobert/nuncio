@@ -69,7 +69,7 @@ A multi-post campaign from [@persidiandotcom](https://x.com/persidiandotcom) pro
 | --- | --- |
 | Launch quote-repost | [Published](https://x.com/persidiandotcom/status/2135104193870565508) — produced film attached, verified playing |
 | Post 1: quote-post of [Monid's viral LinkedIn API announcement](https://x.com/MonidHQ/status/2133274442000486586) (6.4k likes) | [Published](https://x.com/persidiandotcom/status/2135148175077884391) — positions nuncio as the completion of the free-data thesis |
-| Post 3: honest-zero open line | Drafted — leads with zero inbound texts as the disclosure philosophy applied to ourselves; "operator #1" scarcity |
+| Post 3: honest-zero open line | [Published](https://x.com/persidiandotcom/status/2135241376447255015) — verified against the live dashboard ("No conversations yet") minutes before posting; compressed to fit 280 ("honest representatives, honest numbers"); "operator #1" scarcity |
 | Post 2: DM roast callout | Drafted — rewrites volunteered cold DMs with real research; artifacts in house style with the footer "$0.00 · an agent drafted this · you check the facts · you hit send" |
 
 **Theater mechanics:** nuncio researches and drafts real outreach to mid-tier operators (2k–50k followers) whose audiences match the ICP; the artifact is posted before sending, the reply is the content. Whale-tier swings (@dvassallo and peers) get the modality ladder's top rung — a representative video. Tier-2 verified list: dvassallo, dagorenouf, marc_louvion, Suhail, hnshah, swyx. Vassallo's LinkedIn headline is literally "Working for myself" — the campaign thesis in his own words.
